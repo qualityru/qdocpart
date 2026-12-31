@@ -1,0 +1,4 @@
+framework:
+    mailer:
+        # DSN из DOCPART_MAIL_* (см. DocpartMailerDsnEnvVarProcessor)
+        dsn: '%env(docpart_mailer_dsn:DOCPART_MAIL_SMTP_HOST)%'

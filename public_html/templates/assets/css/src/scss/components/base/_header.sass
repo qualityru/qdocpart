@@ -1,0 +1,43 @@
+@import '../../common/mixins'
+@import '../../common/vars'
+
+/* Header
+
+.header
+	background-color: $color-bg
+	padding: 8px 15px
+	z-index: 100
+	//animation: slide-down .7s
+	opacity: 1
+	position: fixed
+	width: 100%
+	top: 0
+	left: 0
+	right: 0
+	margin: auto
+	transform: none
+	border-bottom: 1px solid $color-theme-dark
+	color: $color-text
+	//box-shadow: 0 4px 8px rgb(46 60 86 / 20%)
+	&-container
+		z-index: 15
+	&-inner
+		display: flex
+		align-items: center
+		justify-content: space-between
+	&-callback-modal
+		margin-left: 10px
+
+.header-logo
+	text-decoration: none
+	display: inline-block
+	text-align: center
+	font-size: 24px
+	line-height: 1.8
+	font-weight: 700
+	&:hover
+		text-decoration: none
+
+.header-action
+	margin-left: 30px
+	padding-left: 20px

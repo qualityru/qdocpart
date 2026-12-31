@@ -1,0 +1,119 @@
+security:
+    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+    password_hashers:
+        # Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+        App\Infrastructure\User\Security\UserSecurityAdapter:
+            id: App\Infrastructure\User\Security\LegacyPasswordHasher
+
+    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    providers:
+        # users_in_memory: { memory: null }
+        custom_user_provider:
+            id: App\Infrastructure\User\Security\UserSecurityAdapterProvider
+
+    firewalls:
+        dev:
+            # Ensure dev tools and static assets are always allowed
+            pattern: ^/(_profiler|_wdt|assets|build)/
+            security: false
+        # Stateless API (Docpart): Bearer api_key → user_id в Token
+        api:
+            pattern: ^/api/
+            stateless: true
+            provider: custom_user_provider
+            entry_point: App\Infrastructure\WebApp\Endpoint\Http\Security\EndpointAuthenticationEntryPoint
+            custom_authenticators:
+                - App\Infrastructure\User\Security\ApiKeyAuthenticator
+        # Админка (Docpart)
+        admin:
+            pattern: ^/%docpart_admin_dir%
+            user_checker: App\Infrastructure\User\Security\AdminUserChecker
+            provider: custom_user_provider
+            # Entry point: AJAX/API endpoint → JSON 401; HTML-страницы → redirect на login админки
+            entry_point: App\Infrastructure\WebApp\Endpoint\Http\Security\EndpointAuthenticationEntryPoint
+            form_login:
+                login_path: /%docpart_admin_dir%/login
+                check_path: /%docpart_admin_dir%/login
+                default_target_path: /%docpart_admin_dir%/
+                always_use_default_target_path: false
+                enable_csrf: true
+                csrf_token_id: authenticate
+                csrf_parameter: _csrf_token
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800
+                path: /%docpart_admin_dir%
+                name: ADMIN_REMEMBERME
+                # Смена DOCPART_2FA_ADMIN инвалидирует существующие ADMIN_REMEMBERME cookie
+                signature_properties: ['password', 'userIdentifier', 'adminTwoFactorPolicyLevel']
+            logout:
+                path: /%docpart_admin_dir%/logout
+                target: /%docpart_admin_dir%/login
+                enable_csrf: true
+                csrf_token_id: logout
+                csrf_parameter: _csrf_token
+                delete_cookies:
+                    ADMIN_REMEMBERME: { path: /%docpart_admin_dir% }
+            # Для админки - отдельная сессия
+            context: admin_context
+        # Клиентская часть сайта (Docpart)
+        client:
+            pattern: ^/
+            provider: custom_user_provider
+            # Entry point: AJAX/API endpoint → JSON 401; HTML-страницы → redirect на /login клиентской зоны
+            entry_point: App\Infrastructure\WebApp\Endpoint\Http\Security\EndpointAuthenticationEntryPoint
+            form_login:
+                login_path: /login
+                check_path: /login
+                enable_csrf: true
+                csrf_token_id: authenticate
+                csrf_parameter: _csrf_token
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 2592000
+                path: /
+                name: CLIENT_REMEMBERME
+                # Смена DOCPART_2FA_CLIENT инвалидирует существующие CLIENT_REMEMBERME cookie
+                signature_properties: ['password', 'userIdentifier', 'clientTwoFactorPolicyLevel']
+            logout:
+                path: /logout
+                enable_csrf: true
+                csrf_token_id: logout
+                csrf_parameter: _csrf_token
+                delete_cookies:
+                    CLIENT_REMEMBERME: { path: / }
+            # сессия будет отдельная от админки
+            context: main_site_context
+
+            # Activate different ways to authenticate:
+            # https://symfony.com/doc/current/security.html#the-firewall
+
+            # https://symfony.com/doc/current/security/impersonating_user.html
+            # switch_user: true
+
+    # Note: Only the *first* matching rule is applied
+    access_control:
+        # разрешаем всем доступ к форме логина в админке
+        - { path: ^/%docpart_admin_dir%/login, roles: PUBLIC_ACCESS }
+        - { path: ^/%docpart_admin_dir%/forgot-password, roles: PUBLIC_ACCESS }
+        - { path: ^/%docpart_admin_dir%/two-factor, roles: ROLE_2FA_PENDING }
+        # API: только аутентифицированный пользователь (ApiKeyAuthenticator)
+        - { path: ^/api/, roles: IS_AUTHENTICATED_FULLY }
+        # ROLE_2FA_PENDING: доступ для firewall; TwoFactorPendingRedirectSubscriber → /two-factor
+        - { path: ^/%docpart_admin_dir%, roles: [ROLE_ADMIN, ROLE_2FA_PENDING] }
+        # Guest auth client-зоны (до cutover с legacy — см. doc/AUTH_MODULE.md)
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/forgot-password, roles: PUBLIC_ACCESS }
+        - { path: ^/two-factor, roles: PUBLIC_ACCESS }
+        # - { path: ^/profile, roles: ROLE_USER }
+
+when@test:
+    security:
+        password_hashers:
+            # Password hashers are resource-intensive by design to ensure security.
+            # In tests, it's safe to reduce their cost to improve performance.
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4 # Lowest possible value for bcrypt
+                time_cost: 3 # Lowest possible value for argon
+                memory_cost: 10 # Lowest possible value for argon

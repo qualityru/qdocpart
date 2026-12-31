@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Buttons library — демо всех вариантов кнопок</title>
+	
+	<link rel="stylesheet" href="/templates/assets/css/buttons.css">
+	<link rel="stylesheet" href="/templates/assets/css/common.css">
+	
+	<style>
+		body {
+			font-family: "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+			background: #fafafa;
+			color: #333;
+			margin: 0;
+			padding: 32px;
+		}
+
+		.page-title {
+			font-weight: 300;
+			font-size: 32px;
+			margin: 0 0 8px;
+		}
+
+		.page-subtitle {
+			font-weight: 300;
+			color: #888;
+			margin: 0 0 40px;
+			font-size: 14px;
+		}
+
+		.section {
+			background: #fff;
+			border: 1px solid #eaeaea;
+			border-radius: 6px;
+			padding: 24px 28px 28px;
+			margin-bottom: 24px;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+		}
+
+		.section h2 {
+			margin: 0 0 4px;
+			font-weight: 400;
+			font-size: 20px;
+			color: #222;
+		}
+
+		.section .desc {
+			margin: 0 0 20px;
+			color: #888;
+			font-size: 13px;
+		}
+
+		.row {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			align-items: center;
+			margin-bottom: 14px;
+		}
+
+		.row + .row {
+			margin-top: 4px;
+		}
+
+		.row .label {
+			flex: 0 0 140px;
+			font-size: 12px;
+			color: #999;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		/* Тёмный фон для белых/plain кнопок, чтобы их было видно */
+		.dark-bg {
+			background: #2a2a2a;
+			border-radius: 4px;
+			padding: 16px;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			align-items: center;
+		}
+
+		.dark-bg .label {
+			color: #bbb;
+		}
+	</style>
+</head>
+<body>
+
+	<h1 class="page-title">Buttons — демонстрация всех вариантов</h1>
+	<p class="page-subtitle">Библиотека стилей из <code>templates/modex/assets/css/vendors.css</code> (ориг. Buttons by Alex Wolfe). Демонстрация анимаций — в <a href="animate.html">animate.html</a>.</p>
+
+	<!-- ============ БАЗОВАЯ КНОПКА ============ -->
+	<section class="section">
+		<h2>1. Базовая кнопка</h2>
+		<p class="desc">Класс <code>.button</code> — серая кнопка по умолчанию.</p>
+		<div class="row">
+			<button class="button">Button</button>
+			<a href="#" class="button">Link button</a>
+			<input type="button" class="button" value="Input button">
+		</div>
+	</section>
+
+	<!-- ============ ЦВЕТА ============ -->
+	<section class="section">
+		<h2>2. Цветовые варианты</h2>
+		<p class="desc">7 базовых цветов: primary, plain, inverse, action, highlight, caution, royal.</p>
+		<div class="row">
+			<button class="button button-primary">Primary</button>
+			<button class="button button-inverse">Inverse</button>
+			<button class="button button-action">Action</button>
+			<button class="button button-highlight">Highlight</button>
+			<button class="button button-caution">Caution</button>
+			<button class="button button-royal">Royal</button>
+		</div>
+		<div class="dark-bg">
+			<span class="label">Plain (на тёмном фоне):</span>
+			<button class="button button-plain">Plain</button>
+		</div>
+	</section>
+
+	<!-- ============ ФОРМЫ ============ -->
+	<section class="section">
+		<h2>3. Формы</h2>
+		<p class="desc">Модификаторы формы: square, box, rounded, pill, circle.</p>
+		<div class="row">
+			<span class="label">Square</span>
+			<button class="button button-primary button-square">OK</button>
+			<button class="button button-action button-square">+</button>
+		</div>
+		<div class="row">
+			<span class="label">Box</span>
+			<button class="button button-primary button-box">OK</button>
+			<button class="button button-royal button-box">R</button>
+		</div>
+		<div class="row">
+			<span class="label">Rounded</span>
+			<button class="button button-primary button-rounded">Rounded</button>
+			<button class="button button-caution button-rounded">Delete</button>
+		</div>
+		<div class="row">
+			<span class="label">Pill</span>
+			<button class="button button-primary button-pill">Pill button</button>
+			<button class="button button-highlight button-pill">Subscribe</button>
+		</div>
+		<div class="row">
+			<span class="label">Circle</span>
+			<button class="button button-primary button-circle">+</button>
+			<button class="button button-caution button-circle">X</button>
+			<button class="button button-action button-circle">OK</button>
+		</div>
+	</section>
+
+	<!-- ============ РАЗМЕРЫ ============ -->
+	<section class="section">
+		<h2>4. Размеры</h2>
+		<p class="desc">Шесть размеров: tiny, small, normal, large, jumbo, giant.</p>
+		<div class="row">
+			<button class="button button-primary button-tiny">Tiny</button>
+			<button class="button button-primary button-small">Small</button>
+			<button class="button button-primary button-normal">Normal</button>
+			<button class="button button-primary button-large">Large</button>
+			<button class="button button-primary button-jumbo">Jumbo</button>
+			<button class="button button-primary button-giant">Giant</button>
+		</div>
+	</section>
+
+	<!-- ============ BORDER ============ -->
+	<section class="section">
+		<h2>5. Border (контурные)</h2>
+		<p class="desc">Кнопки без заливки, только обводка. Классы <code>.button-border</code>, <code>.button-border-thin</code>, <code>.button-border-thick</code>.</p>
+		<div class="row">
+			<span class="label">Border (2px)</span>
+			<button class="button button-border button-primary">Primary</button>
+			<button class="button button-border button-inverse">Inverse</button>
+			<button class="button button-border button-action">Action</button>
+			<button class="button button-border button-highlight">Highlight</button>
+			<button class="button button-border button-caution">Caution</button>
+			<button class="button button-border button-royal">Royal</button>
+		</div>
+		<div class="row">
+			<span class="label">Thin (1px)</span>
+			<button class="button button-border-thin button-primary">Primary</button>
+			<button class="button button-border-thin button-action">Action</button>
+			<button class="button button-border-thin button-caution">Caution</button>
+			<button class="button button-border-thin button-royal">Royal</button>
+		</div>
+		<div class="row">
+			<span class="label">Thick (3px)</span>
+			<button class="button button-border-thick button-primary">Primary</button>
+			<button class="button button-border-thick button-action">Action</button>
+			<button class="button button-border-thick button-caution">Caution</button>
+			<button class="button button-border-thick button-royal">Royal</button>
+		</div>
+		<div class="dark-bg">
+			<span class="label">Plain (на тёмном):</span>
+			<button class="button button-border button-plain">Border plain</button>
+			<button class="button button-border-thin button-plain">Thin plain</button>
+			<button class="button button-border-thick button-plain">Thick plain</button>
+		</div>
+	</section>
+
+	<!-- ============ BORDERLESS ============ -->
+	<section class="section">
+		<h2>6. Borderless</h2>
+		<p class="desc">Без фона и рамки — по сути кнопка‑ссылка. Класс <code>.button-borderless</code>.</p>
+		<div class="row">
+			<button class="button button-borderless button-primary">Primary</button>
+			<button class="button button-borderless button-inverse">Inverse</button>
+			<button class="button button-borderless button-action">Action</button>
+			<button class="button button-borderless button-highlight">Highlight</button>
+			<button class="button button-borderless button-caution">Caution</button>
+			<button class="button button-borderless button-royal">Royal</button>
+		</div>
+		<div class="row">
+			<button class="button button-borderless button-primary button-tiny">Tiny</button>
+			<button class="button button-borderless button-primary button-small">Small</button>
+			<button class="button button-borderless button-primary button-normal">Normal</button>
+			<button class="button button-borderless button-primary button-large">Large</button>
+			<button class="button button-borderless button-primary button-jumbo">Jumbo</button>
+			<button class="button button-borderless button-primary button-giant">Giant</button>
+		</div>
+	</section>
+
+	<!-- ============ RAISED ============ -->
+	<section class="section">
+		<h2>7. Raised (объёмные)</h2>
+		<p class="desc">Классический «приподнятый» вид с градиентом и тенью. Класс <code>.button-raised</code>.</p>
+		<div class="row">
+			<button class="button button-raised">Default</button>
+			<button class="button button-raised button-primary">Primary</button>
+			<button class="button button-raised button-inverse">Inverse</button>
+			<button class="button button-raised button-action">Action</button>
+			<button class="button button-raised button-highlight">Highlight</button>
+			<button class="button button-raised button-caution">Caution</button>
+			<button class="button button-raised button-royal">Royal</button>
+		</div>
+		<div class="row">
+			<button class="button button-raised button-primary button-rounded">Rounded</button>
+			<button class="button button-raised button-action button-pill">Pill</button>
+			<button class="button button-raised button-caution button-circle">X</button>
+		</div>
+	</section>
+
+	<!-- ============ 3D ============ -->
+	<section class="section">
+		<h2>8. 3D</h2>
+		<p class="desc">Кнопка с выраженной боковой тенью, «вдавливается» при нажатии. Класс <code>.button-3d</code>.</p>
+		<div class="row">
+			<button class="button button-3d">Default</button>
+			<button class="button button-3d button-primary">Primary</button>
+			<button class="button button-3d button-inverse">Inverse</button>
+			<button class="button button-3d button-action">Action</button>
+			<button class="button button-3d button-highlight">Highlight</button>
+			<button class="button button-3d button-caution">Caution</button>
+			<button class="button button-3d button-royal">Royal</button>
+		</div>
+		<div class="row">
+			<button class="button button-3d button-primary button-rounded">Rounded 3D</button>
+			<button class="button button-3d button-action button-pill">Pill 3D</button>
+		</div>
+	</section>
+
+	<!-- ============ GLOW ============ -->
+	<section class="section">
+		<h2>9. Glow (пульсирующие)</h2>
+		<p class="desc">Циклическая анимация свечения по краю. Класс <code>.button-glow</code>.</p>
+		<div class="row">
+			<button class="button button-glow button-primary">Primary</button>
+			<button class="button button-glow button-inverse">Inverse</button>
+			<button class="button button-glow button-action">Action</button>
+			<button class="button button-glow button-highlight">Highlight</button>
+			<button class="button button-glow button-caution">Caution</button>
+			<button class="button button-glow button-royal">Royal</button>
+		</div>
+		<div class="dark-bg">
+			<span class="label">Plain:</span>
+			<button class="button button-glow button-plain">Plain glow</button>
+		</div>
+	</section>
+
+	<!-- ============ LONG SHADOW ============ -->
+	<section class="section">
+		<h2>10. Long Shadow (длинная тень)</h2>
+		<p class="desc">Плоская длинная тень текста вправо или влево. Классы <code>.button-longshadow-right</code>, <code>.button-longshadow-left</code>.</p>
+		<div class="row">
+			<span class="label">Right</span>
+			<button class="button button-longshadow-right button-primary button-large">Primary</button>
+			<button class="button button-longshadow-right button-action button-large">Action</button>
+			<button class="button button-longshadow-right button-highlight button-large">Highlight</button>
+			<button class="button button-longshadow-right button-caution button-large">Caution</button>
+			<button class="button button-longshadow-right button-royal button-large">Royal</button>
+		</div>
+		<div class="row">
+			<span class="label">Left</span>
+			<button class="button button-longshadow-left button-primary button-large">Primary</button>
+			<button class="button button-longshadow-left button-action button-large">Action</button>
+			<button class="button button-longshadow-left button-highlight button-large">Highlight</button>
+			<button class="button button-longshadow-left button-caution button-large">Caution</button>
+			<button class="button button-longshadow-left button-royal button-large">Royal</button>
+		</div>
+	</section>
+
+	<!-- ============ DROPDOWN ============ -->
+	<section class="section">
+		<h2>11. Dropdown</h2>
+		<p class="desc">Выпадающий список. Класс-контейнер <code>.button-dropdown</code> + <code>.button-dropdown-list</code>. Список скрыт по умолчанию (<code>display:none</code>) — ниже принудительно показан через <code>style</code>, чтобы продемонстрировать стили.</p>
+		<div class="row" style="align-items: flex-start; gap: 40px;">
+			<div class="button-dropdown">
+				<button class="button button-primary">Default dropdown ▾</button>
+				<ul class="button-dropdown-list is-below" style="display:block;">
+					<li><a href="#">Action 1</a></li>
+					<li><a href="#">Action 2</a></li>
+					<li class="button-dropdown-divider"><a href="#">Separated item</a></li>
+				</ul>
+			</div>
+
+			<div class="button-dropdown button-dropdown-primary">
+				<button class="button button-primary">Primary ▾</button>
+				<ul class="button-dropdown-list is-below" style="display:block;">
+					<li><a href="#">Option A</a></li>
+					<li><a href="#">Option B</a></li>
+					<li class="button-dropdown-divider"><a href="#">Option C</a></li>
+				</ul>
+			</div>
+
+			<div class="button-dropdown button-dropdown-action">
+				<button class="button button-action">Action ▾</button>
+				<ul class="button-dropdown-list is-below" style="display:block;">
+					<li><a href="#">Run</a></li>
+					<li><a href="#">Deploy</a></li>
+					<li class="button-dropdown-divider"><a href="#">Rollback</a></li>
+				</ul>
+			</div>
+
+			<div class="button-dropdown button-dropdown-caution">
+				<button class="button button-caution">Caution ▾</button>
+				<ul class="button-dropdown-list is-below" style="display:block;">
+					<li><a href="#">Archive</a></li>
+					<li><a href="#">Delete</a></li>
+				</ul>
+			</div>
+
+			<div class="button-dropdown button-dropdown-royal">
+				<button class="button button-royal">Royal ▾</button>
+				<ul class="button-dropdown-list is-below" style="display:block;">
+					<li><a href="#">VIP 1</a></li>
+					<li><a href="#">VIP 2</a></li>
+				</ul>
+			</div>
+		</div>
+		<div style="margin-top: 180px;" class="row">
+			<span class="label">Inverse / Highlight:</span>
+			<div class="button-dropdown button-dropdown-inverse" style="margin-right:30px;">
+				<button class="button button-inverse">Inverse ▾</button>
+				<ul class="button-dropdown-list is-below" style="display:block;">
+					<li><a href="#">One</a></li>
+					<li><a href="#">Two</a></li>
+				</ul>
+			</div>
+			<div class="button-dropdown button-dropdown-highlight">
+				<button class="button button-highlight">Highlight ▾</button>
+				<ul class="button-dropdown-list is-below" style="display:block;">
+					<li><a href="#">One</a></li>
+					<li><a href="#">Two</a></li>
+				</ul>
+			</div>
+		</div>
+		<div style="margin-top: 140px;"></div>
+	</section>
+
+	<!-- ============ GROUPS ============ -->
+	<section class="section">
+		<h2>12. Button groups</h2>
+		<p class="desc">Группа слитых вплотную кнопок. Класс <code>.button-group</code>.</p>
+		<div class="row">
+			<div class="button-group">
+				<button class="button button-primary">Left</button>
+				<button class="button button-primary">Middle</button>
+				<button class="button button-primary">Right</button>
+			</div>
+		</div>
+		<div class="row">
+			<div class="button-group">
+				<button class="button button-inverse">Bold</button>
+				<button class="button button-inverse">Italic</button>
+				<button class="button button-inverse">Underline</button>
+				<button class="button button-inverse">Strike</button>
+			</div>
+		</div>
+		<div class="row">
+			<div class="button-group">
+				<button class="button button-action button-rounded">Yes</button>
+				<button class="button button-caution button-rounded">No</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ WRAP ============ -->
+	<section class="section">
+		<h2>13. Button wrap</h2>
+		<p class="desc">Декоративная подложка вокруг кнопки. Класс <code>.button-wrap</code>.</p>
+		<div class="row">
+			<div class="button-wrap">
+				<button class="button button-primary button-pill">Wrapped primary</button>
+			</div>
+			<div class="button-wrap">
+				<button class="button button-action button-pill">Wrapped action</button>
+			</div>
+			<div class="button-wrap">
+				<button class="button button-royal button-pill">Wrapped royal</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ ТИПОГРАФИЯ ============ -->
+	<section class="section">
+		<h2>14. Типографика текста</h2>
+		<p class="desc">Модификаторы регистра текста: uppercase, lowercase, capitalize, small-caps.</p>
+		<div class="row">
+			<button class="button button-primary button-uppercase">Uppercase text</button>
+			<button class="button button-primary button-lowercase">LOWERCASE text</button>
+			<button class="button button-primary button-capitalize">capitalize each word</button>
+			<button class="button button-primary button-small-caps">Small caps text</button>
+		</div>
+	</section>
+
+	<!-- ============ СОСТОЯНИЯ ============ -->
+	<section class="section">
+		<h2>15. Состояния</h2>
+		<p class="desc">Нормальное / активное (<code>.is-active</code>) / отключённое (<code>.is-disabled</code> или атрибут <code>disabled</code>).</p>
+		<div class="row">
+			<span class="label">Normal</span>
+			<button class="button button-primary">Primary</button>
+			<button class="button button-action">Action</button>
+			<button class="button button-caution">Caution</button>
+		</div>
+		<div class="row">
+			<span class="label">Active</span>
+			<button class="button button-primary is-active">Primary</button>
+			<button class="button button-action is-active">Action</button>
+			<button class="button button-caution is-active">Caution</button>
+		</div>
+		<div class="row">
+			<span class="label">Disabled</span>
+			<button class="button button-primary" disabled>Primary</button>
+			<button class="button button-action is-disabled">Action</button>
+			<button class="button button-caution disabled">Caution</button>
+		</div>
+		<div class="row">
+			<span class="label">Border active</span>
+			<button class="button button-border button-primary is-active">Primary</button>
+			<button class="button button-border button-action is-active">Action</button>
+		</div>
+	</section>
+
+	<!-- ============ LAYOUT ============ -->
+	<section class="section">
+		<h2>16. Layout — Block / Stacked</h2>
+		<p class="desc">Классы <code>.button-block</code> и <code>.button-stacked</code> делают кнопку блочной на всю ширину родителя.</p>
+		<div style="max-width: 400px;">
+			<button class="button button-primary button-block" style="margin-bottom:8px;">Block button (full width)</button>
+			<button class="button button-action button-stacked" style="margin-bottom:8px;">Stacked button</button>
+			<button class="button button-inverse button-stacked">Stacked button 2</button>
+		</div>
+	</section>
+
+	<!-- ============ КОМБИНАЦИИ ============ -->
+	<section class="section">
+		<h2>17. Комбинации</h2>
+		<p class="desc">Примеры совмещения модификаторов.</p>
+		<div class="row">
+			<button class="button button-raised button-primary button-rounded button-large button-uppercase">Submit order</button>
+			<button class="button button-3d button-action button-pill button-jumbo">Buy now</button>
+			<button class="button button-border-thick button-caution button-rounded button-small button-uppercase">Remove</button>
+			<button class="button button-glow button-highlight button-pill button-large">Subscribe</button>
+			<button class="button button-longshadow-right button-royal button-jumbo button-rounded">Premium</button>
+		</div>
+	</section>
+
+
+	<script deffer src="/templates/assets/js/buttons.js"></script>
+
+</body>
+</html>

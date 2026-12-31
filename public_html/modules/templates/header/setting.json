@@ -1,0 +1,17 @@
+[
+	{
+		"caption": "Элемент выбора режима поиска (Только для Варианта 1)",
+		"name": "search_type",
+		"type": "select",
+		"options_way": "direct",
+		"options": "[{\"caption\": \"Мини табы под строкой\", \"value\": \"search_type_with_tabs\"},{\"caption\": \"Виджет в строке с выпадающим меню\", \"value\": \"search_type_with_dropdown\"}]"
+	},
+  {
+    "caption": "Шаблоны отображений",
+    "name": "template",
+    "type": "select_template",
+    "options_way": "direct",
+    "hide_label": "1",
+    "options": "[{\"caption\": \"Стандартный Nero\", \"value\": \"nero\", \"preview\": \"/modules/templates/header/nero_header_t.png\"},{\"caption\": \"Стандартный Modex\", \"value\": \"modex\", \"preview\": \"/modules/templates/header/modex_header_t.png\"},{\"caption\": \"Шапка - Вариант 1\", \"value\": \"header_1\", \"preview\": \"/modules/templates/header/header_1_t.png\"}]"
+  }
+]

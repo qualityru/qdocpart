@@ -1,0 +1,44 @@
+# Docpart: API-маршруты (/api/*)
+
+# Отправка системного уведомления (общий handler для API)
+api_v1_notifications_send:
+    path:       /api/v1/notifications/send
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    trailing_slash_on_root: false
+    methods:    POST
+    defaults:
+        _route_type:    api
+        _access_routes:
+#            - '*' Пока закрываем этот метод совсем
+        _handler:       App\Application\WebApp\Api\Handler\SendNotificationEndpointHandler
+        _format:        json
+
+# Пилот: локализованное hello world (i18n через Accept-Language)
+api_v1_hello:
+    path:       /api/v1/hello
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    trailing_slash_on_root: false
+    methods:    GET
+    defaults:
+        _route_type:    api
+        _access_routes:
+            - '*'
+        _handler:       App\Application\WebApp\Api\Handler\HelloWorldEndpointHandler
+        _format:        json
+
+# Неизвестный API-endpoint → 404 JSON (после всех конкретных маршрутов). Отлавливает переход в раздел API и выдает 404. Без этого маршрута - был был отлов уже в страничном разделе, что для API неправильно
+api_not_found:
+    path:       /api/{path}
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    requirements:
+        path: '.+'
+    trailing_slash_on_root: false
+    methods:    GET|POST|PUT|PATCH|DELETE
+    defaults:
+        _route_type:    api
+        _access_routes:
+            - '*'
+        _handler:       App\Application\WebApp\Api\Handler\ApiNotFoundEndpointHandler
+        _format:        json
+
+# ВНИМАНИЕ! НИЖЕ ЭТОЙ СТРОКИ, ТОЧНЕЕ, НИЖЕ МАРШРУТА api_not_found в этом файле ничего быть не должно. ДОБАВЛЯТЬ НОВЫЕ МАРШРУТЫ API ТОЛЬКО ВЫШЕ api_not_found

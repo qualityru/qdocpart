@@ -1,0 +1,11 @@
+{# Уведомление: Symfony client auth в режиме задела, активен legacy. #}
+{% if not client_auth_active|default(false) %}
+  <div class="alert alert-warning" role="status">
+    <p style="margin:0 0 .5rem;">{{ 'client.auth.foundation.notice'|trans }}</p>
+    <p style="margin:0;font-size:.8125rem;">
+      <a href="{{ legacy_login_url|default('/users/regform') }}">{{ 'client.auth.foundation.use_legacy_login'|trans }}</a>
+      ·
+      <a href="{{ legacy_forgot_password_url|default('/users/forgot_password') }}">{{ 'client.auth.foundation.use_legacy_forgot_password'|trans }}</a>
+    </p>
+  </div>
+{% endif %}

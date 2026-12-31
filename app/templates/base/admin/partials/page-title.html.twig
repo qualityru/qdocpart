@@ -1,0 +1,21 @@
+<div class="page-title-head d-flex align-items-center" id="page-head-box">
+  <div class="flex-grow-1">
+    <h4 class="fs-lg fw-bold mb-2 lh-1">{{ webPage.h1Tag }}</h4>
+    <p class="text-muted mb-0 fs-xs lh-1">{{ webPage.metaDescriptionTag }}</p>
+  </div>
+
+  {% if webPage.breadcrumbItems is not empty %}
+    <div class="text-end">
+      <button type="button" class="btn btn-link fs-16 mb-1 p-0" id="btn-page-head"><i data-lucide="square-arrow-up-right" class="btn-page-head-icon"></i></button>
+      <ol class="breadcrumb m-0 py-0 fs-xs">
+        {% for item in webPage.breadcrumbItems %}
+          {% if item.active %}
+            <li class="breadcrumb-item active breadcrumb-{{ item.status.value }}">{{ item.label }}</li>
+          {% else %}
+            <li class="breadcrumb-item breadcrumb-{{ item.status.value }}"><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </div>
+  {% endif %}
+</div>

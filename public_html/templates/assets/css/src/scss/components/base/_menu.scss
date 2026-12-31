@@ -1,0 +1,193 @@
+/* ===========================================
+ * Сброс стилей bootstrap 3 для меню
+ * =========================================== */
+ .bstrp-clear-menu {
+	min-width: 0;
+	width: 100%;
+}
+
+.bstrp-clear-menu .navbar {
+	margin-bottom: 0;
+	min-height: 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+}
+
+.bstrp-clear-menu .navbar-collapse {
+	border: none;
+	box-shadow: none;
+	padding: 0;
+}
+
+.bstrp-clear-menu .navbar-nav,
+.bstrp-clear-menu .nav {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 4px;
+	float: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bstrp-clear-menu .navbar-nav > li,
+.bstrp-clear-menu .nav > li {
+	float: none;
+	position: relative;
+}
+
+.bstrp-clear-menu .navbar-nav > li > a,
+.bstrp-clear-menu .nav > li > a {
+	display: inline-block;
+	padding: 6px 10px;
+	white-space: nowrap;
+	text-decoration: none;
+	color: var(--template-navbar-color, rgba(41, 42, 49, 0.85));
+}
+
+.bstrp-clear-menu .navbar-nav > li.dropdown > a,
+.bstrp-clear-menu .nav > li.dropdown > a {
+	position: relative;
+	padding-right: 14px;
+}
+
+.bstrp-clear-menu .dropdown > a:before {
+	content: "\f078"; // fa-chevron-down
+	position: absolute;
+	font-weight: 100;
+	display: inline-block;
+	font-family: "FontAwesome";
+	right: 0px;
+	font-size: 9px;
+	color: rgba(50, 50, 50, 0.75);
+	transition: transform 0.3s ease-in-out;
+}
+
+.bstrp-clear-menu .navbar-nav > li > a:hover,
+.bstrp-clear-menu .navbar-nav > li > a:focus,
+.bstrp-clear-menu .nav > li > a:hover,
+.bstrp-clear-menu .nav > li > a:focus,
+.bstrp-clear-menu .nav > li.dropdown > a:hover:before,
+.bstrp-clear-menu .nav > li.dropdown > a:focus:before,
+.bstrp-clear-menu .navbar-nav > li.dropdown > a:hover:before,
+.bstrp-clear-menu .navbar-nav > li.dropdown > a:focus:before {
+	color: var(--template-navbar-color-hover, var(--template-main-bg, #337ab7));
+	background: transparent;
+}
+
+.bstrp-clear-menu .navbar-nav > .active > a,
+.bstrp-clear-menu .nav > .active > a,
+.bstrp-clear-menu .navbar-nav > li.dropdown.active > a:before,
+.bstrp-clear-menu .nav > li.dropdown.active > a:before {
+	color: var(--template-navbar-color-hover, var(--template-main-bg, #337ab7));
+	background: transparent;
+}
+
+/* 1-й уровень вложенного меню */
+.bstrp-clear-menu .dropdown-menu {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 1000;
+	float: none;
+	min-width: 200px;
+	margin: 2px 0 0;
+	padding: 6px 0;
+	list-style: none;
+	font-size: 14px;
+	text-align: left;
+	background-color: #fff;
+	background-clip: padding-box;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 0;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.bstrp-clear-menu .dropdown.open > .dropdown-menu,
+.bstrp-clear-menu .dropdown.is-open > .dropdown-menu {
+	display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bstrp-clear-menu .dropdown:hover > .dropdown-menu {
+		display: block;
+	}
+}
+
+.bstrp-clear-menu .dropdown-menu > li > a {
+	display: block;
+	padding: 8px 16px;
+	clear: both;
+	font-weight: 400;
+	line-height: 1.4;
+	color: #333;
+	white-space: nowrap;
+}
+
+.bstrp-clear-menu .dropdown-menu > li > a:hover,
+.bstrp-clear-menu .dropdown-menu > li > a:focus {
+	color: var(--template-navbar-color-hover, var(--template-main-bg, #337ab7));
+	background: transparent;
+	text-decoration: none;
+}
+
+/* 2-й уровень вложенного меню */
+.bstrp-clear-menu .dropdown-submenu {
+	position: relative;
+}
+
+.bstrp-clear-menu .dropdown-submenu > .dropdown-menu {
+	top: 0;
+	left: 100%;
+	margin-top: -1px;
+	margin-left: 0;
+}
+
+.bstrp-clear-menu .dropdown-submenu.open > .dropdown-menu,
+.bstrp-clear-menu .dropdown-submenu.is-open > .dropdown-menu {
+	display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.bstrp-clear-menu .dropdown-submenu:hover > .dropdown-menu {
+		display: block;
+	}
+}
+
+@media (max-width: 767px) {
+	.bstrp-clear-menu .navbar-nav,
+	.bstrp-clear-menu .nav {
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		width: 100%;
+	}
+
+	.bstrp-clear-menu .navbar-nav > li > a,
+	.bstrp-clear-menu .nav > li > a {
+		white-space: normal;
+		padding: 10px 12px;
+	}
+
+	.bstrp-clear-menu .dropdown-menu,
+	.bstrp-clear-menu .dropdown-submenu > .dropdown-menu {
+		position: static;
+		float: none;
+		width: auto;
+		margin: 0;
+		border: none;
+		box-shadow: none;
+		background-color: #f7f7f7;
+	}
+
+	.bstrp-clear-menu .dropdown.open > .dropdown-menu,
+	.bstrp-clear-menu .dropdown-submenu.open > .dropdown-menu {
+		display: block;
+	}
+}
+/* =========================================== */

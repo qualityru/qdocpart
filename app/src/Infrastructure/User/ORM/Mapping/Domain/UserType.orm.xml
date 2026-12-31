@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\User\Entity\UserType" table="reg_variants" repository-class="App\Infrastructure\User\ORM\Repository\UserTypeRepository">
+        <options>
+            <option name="comment">Перечень регистрационных вариантов (Пакет Пользователи)</option>
+        </options>
+
+        <id name="id" column="id" type="integer">
+            <generator strategy="AUTO"/>
+            <options>
+                <option name="comment">ID табличной записи - ID варианта</option>
+            </options>
+        </id>
+
+        <field name="caption" column="caption" type="legacy_text" nullable="true">
+            <options>
+                <option name="comment">Название варианта</option>
+            </options>
+        </field>
+        <field name="order" column="`order`" type="integer" nullable="true">
+            <options>
+                <option name="comment">Порядок следования</option>
+            </options>
+        </field>
+    </entity>
+</doctrine-mapping>

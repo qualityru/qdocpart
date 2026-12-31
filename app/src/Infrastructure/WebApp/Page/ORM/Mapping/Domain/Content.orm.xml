@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\WebApp\Page\Entity\Content" table="content" repository-class="App\Infrastructure\WebApp\Page\ORM\Repository\ContentRepository">
+        
+        <indexes>
+            <index name="x__url" columns="url"/>
+            <index name="x__alias" columns="alias"/>
+            <index name="x__level" columns="level"/>
+            <index name="x__parent" columns="parent"/>
+            <index name="x__is_frontend" columns="is_frontend"/>
+            <index name="x__main_flag" columns="main_flag"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="x__is_frontend_url" columns="is_frontend,url"/>
+        </unique-constraints>
+
+        <id name="id" column="id" type="integer" column-definition="NOT NULL">
+            <generator strategy="AUTO"/>
+            <options>
+                <option name="comment">ID материала - ID узла webix</option>
+            </options>
+        </id>
+
+        <field name="count" column="count" type="integer" nullable="true">
+            <options><option name="comment">Количество вложенных материалов</option></options>
+        </field>
+        <field name="url" column="url" type="string" length="255" nullable="true">
+            <options><option name="comment">URL материала</option></options>
+        </field>
+        <field name="level" column="level" type="integer" nullable="true">
+            <options><option name="comment">Уровень материала</option></options>
+        </field>
+        <field name="alias" column="alias" type="string" length="255" nullable="true">
+            <options><option name="comment">Псевдоним материала, т.е. его алиас - часть url</option></options>
+        </field>
+        <field name="value" column="value" type="text" length="65535" nullable="true">
+            <options><option name="comment">Название материала</option></options>
+        </field>
+        <field name="parent" column="parent" type="integer" nullable="true">
+            <options><option name="comment">ID материала, который является родителем для данного материала</option></options>
+        </field>
+        <field name="description" column="description" type="text" length="65535" nullable="true">
+            <options><option name="comment">Описание материала</option></options>
+        </field>
+        <field name="isFrontend" column="is_frontend" type="boolean" nullable="true">
+            <options><option name="comment">Флаг - является внешним материалом</option></options>
+        </field>
+        <field name="contentType" column="content_type" type="text" length="65535" nullable="true">
+            <options><option name="comment">Тип содержимого (php – скрипт; text - текст)</option></options>
+        </field>
+        <field name="content" column="content" type="text" length="65535" nullable="true">
+            <options><option name="comment">Само содержимое</option></options>
+        </field>
+        <field name="titleTag" column="title_tag" type="text" length="65535" nullable="true">
+            <options><option name="comment">Содержимое мета-тега title</option></options>
+        </field>
+        <field name="descriptionTag" column="description_tag" type="text" length="65535" nullable="true">
+            <options><option name="comment">Содержимое мета-тега description</option></options>
+        </field>
+        <field name="keywordsTag" column="keywords_tag" type="text" length="65535" nullable="true">
+            <options><option name="comment">Содержимое мета-тега keywords</option></options>
+        </field>
+        <field name="authorTag" column="author_tag" type="text" length="65535" nullable="true">
+            <options><option name="comment">Метатег Автор</option></options>
+        </field>
+        <field name="mainFlag" column="main_flag" type="boolean" nullable="true">
+            <options><option name="comment">Флаг - Является материалом главной страницы</option></options>
+        </field>
+        <field name="modulesArray" column="modules_array" type="text" length="65535" nullable="true">
+            <options><option name="comment">Подключенные модули к данной странице</option></options>
+        </field>
+        <field name="cssJs" column="css_js" type="text" length="65535" nullable="true">
+            <options><option name="comment">Теги css и js для этой страницы</option></options>
+        </field>
+        <field name="robotsTag" column="robots_tag" type="text" length="65535" nullable="true">
+            <options><option name="comment">Мета-тег robots</option></options>
+        </field>
+        <field name="systemFlag" column="system_flag" type="boolean" nullable="true">
+            <options><option name="comment">Флаг - является системным, т.е. его нельзя удалить и отредактировать</option></options>
+        </field>
+        <field name="publishedFlag" column="published_flag" type="boolean" nullable="true">
+            <options><option name="comment">Флаг - Материал опубликован</option></options>
+        </field>
+        <field name="open" column="open" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - узел открыт при отображении дерева</option>
+            </options>
+        </field>
+        <field name="timeCreated" column="time_created" type="integer" nullable="true">
+            <options><option name="comment">Время создания</option></options>
+        </field>
+        <field name="timeEdited" column="time_edited" type="integer" nullable="true">
+            <options><option name="comment">Время последнего редактирования</option></options>
+        </field>
+        <field name="order" column="order" type="integer" nullable="true">
+            <options><option name="comment">Порядок отображения в редакторе</option></options>
+        </field>
+        <field name="isSymfony" column="is_symfony" type="boolean" nullable="true">
+            <options>
+                <option name="default">0</option>
+                <option name="comment">Флаг - материал работает под Symfony</option>
+            </options>
+        </field>
+    </entity>
+</doctrine-mapping>
+

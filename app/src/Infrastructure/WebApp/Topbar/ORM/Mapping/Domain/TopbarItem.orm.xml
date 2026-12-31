@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\WebApp\Topbar\Entity\TopbarItem" table="topbar_items" repository-class="App\Infrastructure\WebApp\Topbar\ORM\Repository\TopbarItemRepository">
+        <indexes>
+            <index name="IDX_topbar_items_sort" columns="sort_order"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="UNIQ_topbar_items_code" columns="code"/>
+        </unique-constraints>
+
+        <id name="id" type="integer" column="id">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <field name="code" type="string" length="64">
+            <options>
+                <option name="comment">Стабильный ключ (snapshot, i18n, WS)</option>
+            </options>
+        </field>
+
+        <field name="sortOrder" column="sort_order" type="integer">
+            <options>
+                <option name="comment">Порядок в топбаре</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <field name="enabled" type="boolean">
+            <options>
+                <option name="comment">Включён</option>
+                <option name="default">1</option>
+            </options>
+        </field>
+
+        <field name="iconClass" column="icon_class" type="string" length="128">
+            <options>
+                <option name="comment">Основной класс FA (fa-shopbag, fa-square)</option>
+                <option name="default"></option>
+            </options>
+        </field>
+
+        <field name="iconStyle" column="icon_style" type="string" length="32">
+            <options>
+                <option name="comment">Стилевой префикс FA</option>
+                <option name="default">fa-thin</option>
+            </options>
+        </field>
+
+        <field name="iconColor" column="icon_color" type="string" length="16" nullable="true">
+            <options>
+                <option name="comment">CSS-цвет иконки (#ff5722 для квадрата)</option>
+            </options>
+        </field>
+
+        <field name="hasLink" column="has_link" type="boolean">
+            <options>
+                <option name="comment">Есть ссылка</option>
+                <option name="default">1</option>
+            </options>
+        </field>
+
+        <field name="linkType" column="link_type" type="string" length="32" enum-type="App\Domain\WebApp\Topbar\Enum\TopbarLinkType">
+            <options>
+                <option name="comment">none|url|route</option>
+                <option name="default">none</option>
+            </options>
+        </field>
+
+        <field name="linkRef" column="link_ref" type="string" length="512" nullable="true">
+            <options>
+                <option name="comment">URL или имя route</option>
+            </options>
+        </field>
+
+        <field name="linkTarget" column="link_target" type="string" length="32">
+            <options>
+                <option name="comment">target атрибута ссылки</option>
+                <option name="default"></option>
+            </options>
+        </field>
+
+        <field name="hasText" column="has_text" type="boolean">
+            <options>
+                <option name="comment">Показывать текст рядом с иконкой</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <field name="textKey" column="text_key" type="string" length="128" nullable="true">
+            <options>
+                <option name="comment">Ключ i18n текста (если не из state)</option>
+            </options>
+        </field>
+
+        <field name="titleKey" column="title_key" type="string" length="128" nullable="true">
+            <options>
+                <option name="comment">Ключ i18n title подсказки</option>
+            </options>
+        </field>
+
+        <field name="backgroundEnabled" column="background_enabled" type="boolean">
+            <options>
+                <option name="comment">Может менять фон по состоянию</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <field name="hasCounter" column="has_counter" type="boolean">
+            <options>
+                <option name="comment">Badge со счётчиком</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <field name="showWhenCounterZero" column="show_when_counter_zero" type="boolean">
+            <options>
+                <option name="comment">Показывать элемент при count=0</option>
+                <option name="default">1</option>
+            </options>
+        </field>
+
+        <field name="hasWarningSign" column="has_warning_sign" type="boolean">
+            <options>
+                <option name="comment">Доп. знак info/attention</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <field name="stateSource" column="state_source" type="string" length="32" enum-type="App\Domain\WebApp\Topbar\Enum\TopbarStateSource">
+            <options>
+                <option name="comment">none|comms|counter|stock</option>
+                <option name="default">none</option>
+            </options>
+        </field>
+
+        <field name="showAnyway" column="show_anyway" type="boolean">
+            <options>
+                <option name="comment">Показывать без проверки доступа</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <field name="visibleFrom" column="visible_from" type="string" length="8" enum-type="App\Domain\WebApp\Topbar\Enum\TopbarVisibleFrom">
+            <options>
+                <option name="comment">always|sm|md|lg|xl|xxl — мин. Bootstrap-breakpoint</option>
+                <option name="default">xl</option>
+            </options>
+        </field>
+
+        <field name="debugShow" column="debug_show" type="boolean">
+            <options>
+                <option name="comment">1 — принудительно показывать кнопку для отладки вёрстки</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+    </entity>
+</doctrine-mapping>

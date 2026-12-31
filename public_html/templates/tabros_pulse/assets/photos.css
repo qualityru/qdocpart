@@ -1,0 +1,68 @@
+#pulse-photos .uk-modal-dialog {
+  width: min(680px, 100%);
+  border-radius: 20px;
+  padding: 22px;
+  color: var(--tb-text);
+  background: var(--tb-card, white);
+}
+#pulse-photos h2 {
+  margin: 0 34px 18px 0;
+  font-size: 20px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+#pulse-photos .pulse-photo-status { min-height: 160px; text-align: center; }
+#pulse-photos .pulse-photo-status[hidden] { display: none !important; }
+#pulse-photos .uk-position-relative { position: relative; }
+#pulse-photos .uk-slideshow-items {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#pulse-photos .uk-slideshow-items > li {
+  position: absolute;
+  inset: 0;
+}
+#pulse-photos .uk-slideshow-items > li:not(.uk-active) { display: none; }
+#pulse-photos .uk-slideshow-items {
+  height: min(56vh, 470px);
+  min-height: 0 !important;
+  border-radius: 14px;
+  background: white;
+  color: #16243c;
+}
+#pulse-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px 40px;
+  box-sizing: border-box;
+}
+#pulse-photos .uk-icon-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  background: var(--tb-button);
+  color: var(--tb-button-ink);
+  border: 0;
+}
+#pulse-photos .uk-icon-button:hover { filter: brightness(.9); }
+#pulse-photos .uk-position-center-left { left: 0; }
+#pulse-photos .uk-position-center-right { right: 0; }
+#pulse-photos .uk-modal-close-default {
+  color: inherit;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px;
+  border: none;
+  background: transparent;
+}
+@media (max-width: 600px) {
+  #pulse-photos { padding: 12px; }
+  #pulse-photos .uk-modal-dialog { padding: 16px; }
+  #pulse-photos img { padding: 8px 26px; }
+}

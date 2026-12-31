@@ -1,0 +1,101 @@
+@import '../../common/mixins'
+@import '../../common/vars'
+
+/* Footer
+
+.footer
+	position: fixed
+	bottom: 0
+	left: 0
+	right: 0
+	margin: auto
+	width: 100%
+	z-index: 100
+	&-bottom
+		background-color: $color-bg
+		padding: 15px 0
+		color: $color-text
+		border-top: 1px solid $color-theme-dark
+
+.footer-nav-container
+	position: absolute
+	top: -18px
+	left: 0
+	right: 0
+	margin: auto
+
+.footer-info
+	display: flex
+	align-items: center
+	&__icon
+		margin-right: 20px
+	&__text
+		font-weight: 500
+		line-height: 1.2
+		&_city
+			text-decoration: underline
+			margin-bottom: 8px
+			font-size: 18px
+			display: block
+		&_phone
+			font-size: 24px
+			margin-bottom: 5px
+			display: block
+		&_descr
+			margin-top: 20px
+			font-weight: normal
+			max-width: 260px
+
+.footer-copyright
+	text-align: center
+	&__text
+
+.footer-logo
+	text-decoration: none
+	display: inline-block
+	text-align: center
+	&:hover
+		text-decoration: none
+	&-container
+		margin-bottom: 15px
+	&__text
+		font-size: 15px
+		line-height: 1
+		display: block
+	img
+		max-width: 300px
+		height: auto
+
+
+@media (max-width: 992px)
+	.footer
+		padding: 50px 0
+		.col-logo
+			width: calc(100% / ( 12 / 12 ) - 40px)
+			justify-content: center
+			margin-bottom: 20px
+		.col-geo-info
+			width: calc(100% / ( 12 / 6 ) - 40px)
+		&-nav-container
+			display: none
+
+
+@media (max-width: 480px)
+	.footer
+		.col-logo
+			justify-content: center
+		.col-geo-info
+			justify-content: center
+			text-align: center
+		// width: calc(100% / ( 12 / 12 ) - 40px)
+		&-info
+			&__icon
+				display: none
+			&__text_city
+				font-size: 16px
+			&__text_phone
+				font-size: 18px
+			&__text_email
+				font-size: 14px
+			&__text_descr
+				font-size: 16px

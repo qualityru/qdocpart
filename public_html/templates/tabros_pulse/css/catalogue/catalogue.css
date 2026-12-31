@@ -1,0 +1,3 @@
+/* Docpart loads this path for catalogue pages. Shared catalogue styles are loaded in desktop.php. */
+.tb-pulse .tb-page-main .new-cat-block { animation: uk-fade .35s ease-out; }
+

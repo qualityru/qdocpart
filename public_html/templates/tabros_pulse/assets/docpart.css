@@ -1,0 +1,77 @@
+
+body { margin: 0 !important; }
+.tb-laximo .search-table-wrapper { display: block; }
+.tb-content-layout{min-width:0}.tb-filters{display:none}.tb-has-filters{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.tb-has-filters .tb-filters{display:block;background:#fff;margin-top:24px;padding:12px;min-width:0}@media(max-width:850px){.tb-has-filters{display:block}.tb-has-filters .tb-filters{display:block;margin-top:20px}}
+
+/* Shared TABROS styling for Docpart pages and legacy account forms. */
+.tb-page-main{color:#273943}
+.tb-page-main a:not(.btn){color:var(--tb-blue)}
+.tb-page-main .breadcrumb{background:#f3f6f8;border:1px solid #e3e9ed;border-radius:3px;padding:10px 14px;color:#667984}
+.tb-page-main .breadcrumb a{color:var(--tb-blue)}
+.tb-page-main .panel,.tb-page-main .well,.tb-page-main .cat-item,.tb-page-main .tab-content{border-color:#dbe3e8;border-radius:3px;box-shadow:none}
+.tb-page-main .panel-primary,.tb-page-main .panel-info,.tb-page-main .panel-warning{border-color:#dbe3e8}
+.tb-page-main .panel-primary>.panel-heading,.tb-page-main .panel-info>.panel-heading,.tb-page-main .panel-warning>.panel-heading,.tb-page-main .panel-default>.panel-heading{background:#f3f6f8;color:#273943;border-color:#dbe3e8}
+.tb-page-main .panel-heading{font-weight:600}
+.tb-page-main .nav-tabs{border-bottom-color:#dbe3e8}
+.tb-page-main .nav-tabs>li>a{color:var(--tb-blue);border-radius:3px 3px 0 0}
+.tb-page-main .nav-tabs>li.active>a,.tb-page-main .nav-tabs>li.active>a:focus,.tb-page-main .nav-tabs>li.active>a:hover{color:#273943;background:#fff;border-color:#dbe3e8 #dbe3e8 #fff}
+.tb-page-main .btn-ar,.tb-page-main .btn-primary,.tb-page-main .btn-info{background:var(--tb-blue);border-color:var(--tb-blue-dark);color:#fff}
+.tb-page-main .btn-ar:hover,.tb-page-main .btn-primary:hover,.tb-page-main .btn-info:hover{background:var(--tb-blue-dark);border-color:var(--tb-blue-dark);color:#fff}
+.tb-page-main .form-control,.tb-page-main input[type=text],.tb-page-main input[type=email],.tb-page-main input[type=password],.tb-page-main input[type=tel],.tb-page-main select,.tb-page-main textarea{border-color:#cbd6dc;border-radius:3px;box-shadow:none}
+.tb-page-main .form-control:focus,.tb-page-main input:focus,.tb-page-main select:focus,.tb-page-main textarea:focus{border-color:#75a4bd;box-shadow:0 0 0 2px #e4f0f5;outline:0}
+.tb-page-main .table>thead>tr>th{background:#f3f6f8;color:#354b58;border-bottom-color:#dbe3e8}
+.tb-page-main .table>tbody>tr>td,.tb-page-main .table>tbody>tr>th{border-color:#e5eaed}
+.tb-page-main .alert{border-radius:3px}
+/* Override Docpart's legacy orange account accents inside the shared site frame. */
+.tb-page-main .panel-primary .panel-heading,.tb-page-main .panel-info .panel-heading,.tb-page-main .panel-warning .panel-heading,.tb-page-main .panel-default .panel-heading{background:#f3f6f8!important;color:#273943!important;border-color:#dbe3e8!important}
+.tb-page-main .input-group-addon{background:var(--tb-blue)!important;border-color:var(--tb-blue)!important;color:#fff!important}
+.tb-page-main .btn-default,.tb-page-main .btn-warning{border-color:#cbd6dc;color:#354b58}
+.tb-page-main .btn-default:hover,.tb-page-main .btn-warning:hover{background:#edf3f6;border-color:#9bb2bf;color:#273943}
+
+/* Product prices: keep the legacy Docpart table readable inside the narrower theme layout. */
+.tb-page-main #products_area{min-width:0}
+.tb-page-main #all_table_products{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:12.5px;line-height:1.3;color:#344650;word-break:normal}
+.tb-page-main #all_table_products thead tr{background:#f2f6f8;border-bottom:1px solid #dce5e9}
+.tb-page-main #all_table_products>thead>tr>th{padding:8px 7px;border-bottom:1px solid #dce5e9;color:#3c5664;font-weight:600;white-space:normal;vertical-align:middle}
+.tb-page-main #all_table_products>tbody>tr>td{padding:6px 7px;border-top:1px solid #e7edef;vertical-align:middle;overflow-wrap:anywhere}
+.tb-page-main #all_table_products tbody tr:hover:not(.hide_row){background:#f8fbfc}
+.tb-page-main #all_table_products .th_manufacturer,.tb-page-main #all_table_products .td_manufacturer{width:14%}
+.tb-page-main #all_table_products .th_article,.tb-page-main #all_table_products .td_article{width:11%}
+.tb-page-main #all_table_products .th_name,.tb-page-main #all_table_products .td_name{width:29%}
+.tb-page-main #all_table_products .th_exist,.tb-page-main #all_table_products .td_exist{width:8%;text-align:center;white-space:nowrap}
+.tb-page-main #all_table_products .th_time_to_exe,.tb-page-main #all_table_products .td_time_to_exe{width:7%;text-align:center;white-space:nowrap}
+.tb-page-main #all_table_products .th_info,.tb-page-main #all_table_products .td_info{width:8%;text-align:center}
+.tb-page-main #all_table_products .th_price,.tb-page-main #all_table_products .td_price{width:11%;text-align:right;white-space:nowrap;font-weight:700;color:#263e4b}
+.tb-page-main #all_table_products .th_add_to_cart,.tb-page-main #all_table_products .td_add_to_cart{width:12%;min-width:0;text-align:center;white-space:nowrap}
+.tb-page-main #all_table_products .th_color,.tb-page-main #all_table_products .td_color{width:0;padding:0;border:0}
+.tb-page-main #all_table_products .td_manufacturer,.tb-page-main #all_table_products .td_article{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.tb-page-main #all_table_products .td_add_to_cart .btn,.tb-page-main #all_table_products .td_add_to_cart button{max-width:100%}
+.tb-page-main #all_table_products .products_table_block_caption{padding:12px 12px 6px!important;background:#f7f9fa;color:#657b86;font-weight:600;border-top:1px solid #e1e8eb}
+.tb-page-main #all_table_products .td_info>div{margin:0!important;line-height:1.15}
+.tb-page-main #all_table_products .td_info>div>br{display:none}
+.tb-page-main #all_table_products .td_info>div>.show_data_class{margin:0!important;line-height:1.15}
+.tb-page-main #all_table_products .td_add_to_cart>div>table{width:auto;margin:0 auto;border-spacing:0}
+.tb-page-main #all_table_products .td_add_to_cart>div>table>tbody{display:flex;align-items:center;justify-content:center;gap:4px}
+.tb-page-main #all_table_products .td_add_to_cart>div>table>tbody>tr{display:block}
+.tb-page-main #all_table_products .td_add_to_cart>div>table>tbody>tr>td{display:block;padding:0!important;border:0!important}
+@media(max-width:850px){.tb-page-main{padding:16px}.tb-page-main #products_area{overflow-x:auto;-webkit-overflow-scrolling:touch}.tb-page-main #all_table_products{min-width:790px}.tb-page-main .table-responsive{border:0;margin-bottom:16px}}
+
+/* Modex features, restyled to use the TABROS blue/red palette. */
+.tb-account-tools{display:flex;align-items:center;gap:8px}.tb-notice{position:relative;color:#607581;text-decoration:none!important;padding:5px}.tb-notice:hover{color:var(--tb-blue)}.tb-notice b{font-size:10px;vertical-align:top;margin-left:2px;color:var(--tb-red)}.tb-notice[hidden]{display:none!important}
+.tb-cart-link{position:relative}.tb-cart-link small{display:flex;align-items:center;gap:5px;font-size:10px;line-height:1.2;color:#647780}.tb-cart-link small strong{font-size:11px;color:var(--tb-blue)}
+.tb-announcement{margin:0 0 16px;padding:12px 16px;background:#fff8e9;border:1px solid #eddaa9;border-left:4px solid var(--tb-red);color:#354b58}.tb-announcement>strong{display:block;margin-bottom:4px;color:var(--tb-blue)}
+.tb-home-slider{margin:0 0 22px}.tb-home-slider>.container{width:100%;padding-left:0;padding-right:0}.tb-home-slider .bx-wrapper{max-width:100%!important}.tb-home-slider img{max-width:100%;height:auto}
+.tb-storage-logs{margin:0 auto 15px;max-width:1200px}.tb-storage-logs .apiStorages__buttonContainer{border:0;background:var(--tb-blue);color:#fff;cursor:pointer}.tb-storage-logs .apiStorages__buttonContainer:hover{background:var(--tb-blue-dark)}
+.tb-mobile-filter-toggle{display:none}
+#back-top a{background:var(--tb-blue);opacity:.82}#back-top a:hover{background:var(--tb-red);opacity:1}
+#cookie-message .cookie-btn{background:var(--tb-blue);color:#fff}#cookie-message .cookie-btn:hover{background:var(--tb-blue-dark)}
+#tb-vin-request .section-vin{background:var(--tb-blue)!important;color:#fff!important;border-radius:3px}#tb-vin-request .section-vin__main h2{color:#fff!important}#tb-vin-request .section-vin__btn .btn{background:var(--tb-red);border-color:var(--tb-red);color:#fff}
+/* Catalog category tiles, aligned with the TABROS theme. */
+.tb-page-main>.row[style*="margin-top:-9px"]{margin:0 -8px 0!important;padding:0!important}
+.tb-page-main .new-cat-block{padding:8px;margin:0 0 2px;min-width:0}
+.tb-page-main .new-cat-block-catalog{display:flex;flex-direction:column;height:100%;min-height:196px;overflow:hidden;border:1px solid #e0e7eb;border-radius:3px;background:#fff;color:#354b58;text-decoration:none!important;box-shadow:0 1px 2px #0000000a;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+.tb-page-main .new-cat-block-catalog:hover,.tb-page-main .new-cat-block-catalog:focus{border-color:#9bb8c8;box-shadow:0 4px 12px #163c5518;color:#273943;transform:translateY(-2px);text-decoration:none!important}
+.tb-page-main .new-cat-block-catalog-img{position:static!important;display:block;width:100%;height:148px;min-height:148px;flex:1 0 148px;background-color:#f8fafb!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important}
+.tb-page-main .new-cat-block-text,.tb-page-main .new-cat-block-text.navbar-inverse{position:static!important;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px!important;border-top:1px solid #e6ecef;background:#f3f6f8!important;color:#354b58!important;font-size:14px;font-weight:600;line-height:1.35;text-align:center;white-space:normal}
+@media(max-width:850px){.tb-page-main .new-cat-block-catalog{min-height:180px}.tb-page-main .new-cat-block-catalog-img{height:132px;min-height:132px;flex-basis:132px}}
+@media(max-width:480px){.tb-page-main>.row[style*="margin-top:-9px"]{margin:0 -5px!important}.tb-page-main .new-cat-block{padding:5px}.tb-page-main .new-cat-block-catalog{min-height:158px}.tb-page-main .new-cat-block-catalog-img{height:112px;min-height:112px;flex-basis:112px}.tb-page-main .new-cat-block-text,.tb-page-main .new-cat-block-text.navbar-inverse{min-height:44px;padding:8px!important;font-size:13px}}

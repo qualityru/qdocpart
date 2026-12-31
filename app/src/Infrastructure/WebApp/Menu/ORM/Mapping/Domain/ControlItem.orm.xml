@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\WebApp\Menu\Entity\ControlItem" table="control_items">
+        
+        <indexes>
+            <index name="x__order" columns="order"/>
+        </indexes>
+
+
+        <id name="id" type="integer" column="id" column-definition="NOT NULL">
+            <generator strategy="AUTO" />
+            <options>
+                <option name="comment">ID таблично записи</option>
+            </options>
+        </id>
+
+        <field name="controlGroup" column="items_group" type="integer" nullable="true">
+            <options>
+                <option name="comment">ID группы задач</option>
+            </options>
+        </field>
+
+
+        <field name="caption" column="caption" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">Название</option>
+            </options>
+        </field>
+
+        <field name="url" column="url" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">URL страницы</option>
+            </options>
+        </field>
+
+        <field name="img" column="img" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">Пиктограмма ссылки</option>
+            </options>
+        </field>
+
+
+        <field name="order" column="order" type="integer" nullable="true">
+            <options>
+                <option name="comment">Порядок вывода</option>
+            </options>
+        </field>
+
+
+        <field name="backgroundColor" column="background_color" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Цвет фона для css</option>
+            </options>
+        </field>
+
+        <field name="fontawesomeClass" column="fontawesome_class" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Класс fontawesome</option>
+            </options>
+        </field>
+
+        <field name="target" column="target" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Значение атрибута target</option>
+            </options>
+        </field>
+
+
+        <field name="showAnyway" column="show_anyway" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - Показать в любом случае</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+    </entity>
+</doctrine-mapping>

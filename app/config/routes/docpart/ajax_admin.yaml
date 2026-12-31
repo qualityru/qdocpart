@@ -1,0 +1,72 @@
+# Docpart: AJAX-маршруты админки (/%docpart_admin_dir%/ajax/*)
+
+# Snapshot топбара (AJAX; тот же JSON — для будущего WebSocket push)
+ajax_admin_topbar_snapshot:
+    path:       /%docpart_admin_dir%/ajax/topbar/snapshot
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    trailing_slash_on_root: false
+    methods:    GET
+    defaults:
+        _route_type:    ajax
+        _access_routes:
+            - page_admin_root
+        _handler:       App\Application\WebApp\Topbar\Handler\TopbarSnapshotEndpointHandler
+        _format:        json
+
+# Snapshot баннеров админки (AJAX)
+ajax_admin_banners_snapshot:
+    path:       /%docpart_admin_dir%/ajax/banners/snapshot
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    trailing_slash_on_root: false
+    methods:    GET
+    defaults:
+        _route_type:    ajax
+        _access_routes:
+            - '*'
+        _handler:       App\Application\WebApp\AdminBanner\Handler\AdminBannerSnapshotEndpointHandler
+        _format:        json
+
+# Пилот: локализованное hello world (тот же handler, что и api_v1_hello / ajax_client_hello — демо общего handler между зонами). Для демонстрации того, как нужно делать, если из админской зоны нужно вызывать тот же AJAX-enpoint, который есть в клиентской зоне (или в API). Если точно, то, нужно создавать отдельный маршрут здесь, как показано:
+ajax_admin_hello:
+    path:       /%docpart_admin_dir%/ajax/hello
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    trailing_slash_on_root: false
+    methods:    GET
+    defaults:
+        _route_type:    ajax
+        _access_routes:
+            - '*'
+        _handler:       App\Application\WebApp\Api\Handler\HelloWorldEndpointHandler
+        _format:        json
+
+# Запись ENV-параметров в .env.local (auth — admin session; вызывается из legacy config_edit)
+ajax_admin_config_env_write:
+    path:       /%docpart_admin_dir%/ajax/config/env
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    trailing_slash_on_root: false
+    methods:    POST
+    defaults:
+        _route_type:    ajax
+        _access_routes:
+            - page_admin_system_access_edit
+        _handler:       App\Application\WebApp\Api\Handler\WriteEnvConfigEndpointHandler
+        _format:        json
+        # Вызов с server-side из legacy config_edit (сессия + csrf_guard_key на форме)
+        _csrf:          false
+
+# Неизвестный AJAX-endpoint админки → 404 JSON (после всех конкретных маршрутов)
+ajax_admin_not_found:
+    path:       /%docpart_admin_dir%/ajax/{path}
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    requirements:
+        path: '.+'
+    trailing_slash_on_root: false
+    methods:    GET|POST|PUT|PATCH|DELETE
+    defaults:
+        _route_type:    ajax
+        _access_routes:
+            - '*'
+        _handler:       App\Application\WebApp\Ajax\Handler\AjaxNotFoundEndpointHandler
+        _format:        json
+
+# ВНИМАНИЕ! НИЖЕ ajax_admin_not_found в этом файле ничего быть не должно

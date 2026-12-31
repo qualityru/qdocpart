@@ -1,0 +1,36 @@
+{% extends 'base/client/auth/layout.html.twig' %}
+
+{% block auth_heading %}{{ 'client.auth.two_factor.heading'|trans }}{% endblock %}
+{% block auth_lead %}
+  <p class="auth-muted">{{ 'client.auth.two_factor.lead'|trans }}</p>
+{% endblock %}
+
+{% block auth_body %}
+  <fieldset{% if not client_auth_active|default(false) %} disabled{% endif %}>
+    <form action="{{ path('page_client_two_factor') }}" method="post">
+      {{ csrf_field() }}
+
+      <div class="mb-3">
+        <label for="code" class="form-label">
+          {{ 'client.auth.two_factor.code'|trans }} <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          id="code"
+          name="code"
+          placeholder="{{ 'client.auth.two_factor.code_placeholder'|trans }}"
+          autocomplete="one-time-code"
+          required
+        />
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">{{ 'client.auth.two_factor.submit'|trans }}</button>
+        <button type="submit" formaction="{{ path('page_client_two_factor_resend') }}" formmethod="post" formnovalidate class="btn btn-light">
+          {{ 'client.auth.two_factor.resend'|trans }}
+        </button>
+      </div>
+    </form>
+  </fieldset>
+{% endblock %}

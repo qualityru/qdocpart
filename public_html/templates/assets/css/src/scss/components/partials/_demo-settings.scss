@@ -1,0 +1,47 @@
+.demo-module-settings {
+
+	&__inner {
+		padding: 4px;
+		display: flex;
+		align-items: center;
+		background-color: rgb(253 251 247 / 50%);
+	}
+}
+
+.demo-module-setting {
+
+	&__handle {
+		margin-left: auto;
+		color: #767470;
+		text-decoration: none;
+		opacity: 0.8;
+		cursor: pointer;
+		transition: opacity 0.15s ease-in-out;
+
+		&:hover,
+		&:active,
+		&:focus {
+			opacity: 1;
+			text-decoration: none;
+			color: #51504e;
+		}
+
+		img {
+			width: auto;
+			height: 18px;
+		}
+	}
+
+	&__text {
+		text-transform: lowercase;
+		font-size: 13px;
+	}
+
+	&__notify {
+		text-transform: lowercase;
+		font-size: 12px;
+		display: inline-block;
+		margin-right: 4px;
+		color: #afaca5;
+	}
+}

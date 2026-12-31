@@ -1,0 +1,11 @@
+{
+  "autoload": { "psr-4": { "guayaquil\\": "com_guayaquil/" } },
+  "require": {
+    "php": ">=8.1",
+    "twig/twig": "^3.0",
+    "laximo/guayaquillib": "^3.0.16",
+    "ext-json": "*",
+    "ext-simplexml": "*",
+    "ext-soap": "*"
+  }
+}

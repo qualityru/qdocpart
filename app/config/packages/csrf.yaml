@@ -1,0 +1,10 @@
+# CSRF: session-based токены (случайная строка в HTML/meta).
+# Stateless (SameOriginCsrfTokenManager, placeholder "csrf-token" + JS double-submit) не используем:
+# у Docpart есть сессии admin/client, проще csrf_token('submit') → реальный токен в форме и meta.
+framework:
+    form:
+        csrf_protection:
+            token_id: submit
+
+    csrf_protection:
+        enabled: true

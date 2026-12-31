@@ -1,0 +1,235 @@
+/* Catalogue and the enlarged diagram use the same admin palette. */
+.tb-pulse :is(.tb-laximo, #cboxLoadedContent) {
+    color: var(--tb-text);
+    background-color: var(--tb-card);
+}
+.tb-pulse .tb-laximo :is(a, .modification-column, .group-name a, .letter, .g_nonstandarddetail) {
+    color: var(--tb-link);
+}
+.tb-pulse .tb-laximo :is(h1,h2,h3,.page_header,.block_header) { color: var(--tb-blue); }
+.tb-pulse .tb-laximo :is(.find,.search-table-wrapper,.ttp,.tooltip-name,.qdetails .header) {
+    background-color: var(--tb-page);
+    color: var(--tb-text);
+    border-color: var(--tb-line);
+    border-radius: 12px;
+}
+.tb-pulse .tb-laximo :is(input[type=text],select,.select) {
+    background-color: var(--tb-card);
+    color: var(--tb-text);
+    border-color: var(--tb-line);
+    border-radius: 9px;
+}
+.tb-pulse .tb-laximo :is(input,select,a,button):focus-visible {
+    outline: 2px solid var(--tb-button);
+    outline-offset: 2px;
+}
+.tb-pulse .tb-laximo .laximo-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    height: auto;
+}
+.tb-pulse .tb-laximo .laximo-breadcrumb li { margin: 0; max-width: 100%; }
+.tb-pulse .tb-laximo .laximo-breadcrumb a {
+    background: var(--tb-tint);
+    color: var(--tb-blue);
+    line-height: 1.4;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+.tb-pulse .tb-laximo .laximo-breadcrumb a::before,
+.tb-pulse .tb-laximo .laximo-breadcrumb a::after { display: none; }
+.tb-pulse .tb-laximo .laximo-breadcrumb li:last-child a {
+    background: var(--tb-blue);
+    color: var(--tb-blue-ink);
+}
+.tb-pulse .tb-laximo :is(.btn.search,.button,.gVehicleLink,.gQuickGroupsLink,.guayaquil_subcategoryitem_selected,.g_ToolbarButton) {
+    background-color: var(--tb-button) !important;
+    border-color: var(--tb-button) !important;
+    color: var(--tb-button-ink) !important;
+    border-radius: 9px;
+}
+.tb-pulse .tb-laximo :is(.gVehicleLink,.gQuickGroupsLink,.g_ToolbarButton) a { color: inherit; }
+.tb-pulse .tb-laximo .btn.search {
+    background-image: url(/content/laximo/com_guayaquil/assets/images/search.png);
+    background-size: 16px 16px;
+}
+.tb-pulse .tb-laximo :is(.table-header,.guayaquil_table th,thead th,.guayaquil_activetab) {
+    background: var(--tb-blue);
+    color: var(--tb-blue-ink);
+}
+.tb-pulse .tb-laximo :is(.table-header,thead) :is(td,th,span,a) {
+    color: inherit;
+    background-color: transparent;
+    border-color: var(--tb-blue);
+}
+.tb-pulse .tb-laximo :is(.vehicle-modifications,.guayaquil_table,#viewtable) td { border-color: var(--tb-line); }
+.tb-pulse .tb-laximo .vehicle-modifications .table-header > :first-child { border-radius: 10px 0 0 10px; }
+.tb-pulse .tb-laximo .vehicle-modifications .table-header > :last-child { border-radius: 0 10px 10px 0; }
+.tb-pulse .tb-laximo :is(.gdUnit:hover,.qgContent:hover,.guayaquil_floatunitlist_box:hover,.replacements-wrapper li:not(.not-found):hover) {
+    background-color: var(--tb-tint);
+    border-color: var(--tb-button);
+}
+.tb-pulse .tb-laximo :is(.over,.g_highlight_over,.g_highlight_glow,.guayaquil_floatunitlist_box_hover,.show-more-wrapper:hover,.guayaquil_categoryfloatbox li.current > a,.guayaquil_categoryfloatbox li a:hover,.laximo-breadcrumb a:not(.not-active):hover) {
+    background-color: var(--tb-button) !important;
+    color: var(--tb-button-ink) !important;
+}
+.tb-pulse .tb-laximo :is(.over,.g_highlight_over,.g_highlight_glow,.show-more-wrapper:hover) :is(td,a,span,.letter,.modification-column) {
+    background-color: transparent !important;
+    color: var(--tb-button-ink) !important;
+}
+.tb-pulse .tb-laximo .vehicle-modifications tr.over td a.modification-column,
+.tb-pulse .tb-laximo .vehicle-modifications tr.over td a.modification-column:hover {
+    color: var(--tb-button-ink) !important;
+}
+.tb-pulse .tb-laximo .response-data-link:hover {
+    background: var(--tb-button) !important;
+    color: var(--tb-button-ink) !important;
+}
+.tb-pulse .tb-laximo .qgContent:hover .group-name a { color: var(--tb-blue); }
+.tb-pulse .tb-laximo :is(.over,.g_highlight_over,.g_highlight_lock) .ttp { background-color: var(--tb-card); color: var(--tb-text); }
+.tb-pulse .tb-laximo .vehicle-modifications .arrow-wrapper svg g { fill: currentColor; }
+.tb-pulse .tb-laximo #viewtable tr.g_highlight_lock,
+.tb-pulse .tb-laximo #viewtable tr.g_highlight_lock :is(td,span,a) {
+    background-color: var(--tb-blue) !important;
+    color: var(--tb-blue-ink) !important;
+}
+.tb-pulse :is(#viewport,#cboxLoadedContent) .g_highlight_over {
+    border-color: var(--tb-button) !important;
+    background: color-mix(in srgb, var(--tb-button) 15%, transparent) !important;
+}
+.tb-pulse :is(#viewport,#cboxLoadedContent) .g_highlight_lock {
+    border-color: var(--tb-blue) !important;
+    background: color-mix(in srgb, var(--tb-blue) 18%, transparent) !important;
+    box-shadow: 0 0 0 1px var(--tb-button);
+}
+.tb-pulse .tb-laximo #viewtable tr.g_highlight > td {
+    padding: 8px 5px;
+    border-bottom: 1px solid var(--tb-line);
+}
+.tb-pulse .tb-laximo #viewtable td[name="c_name"] a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+.tb-pulse .tb-laximo #viewtable td[name="c_name"] a:hover { text-decoration: underline; }
+.tb-pulse .tb-laximo input[type="text"].catalog_search_input {
+    box-shadow: none;
+    border: 1px solid var(--tb-line);
+    padding: 8px 10px;
+    border-radius: 10px;
+    height: 40px;
+}
+.tb-pulse .tb-laximo input[type="text"].catalog_search_input:focus {
+    border-color: var(--tb-button);
+    outline: none;
+}
+.tb-pulse .tb-laximo .find:has(#OEMInput) {
+    background: transparent;
+    padding: 0;
+    width: 100%;
+    max-width: 320px;
+}
+.tb-pulse .tb-laximo #OEMInput { margin: 0; width: 100%; }
+.tb-pulse .tb-laximo .pulse-group-search {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+.tb-pulse .tb-laximo #qgTree #qgsearchinput {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+}
+.tb-pulse .tb-laximo #qgTree .pulse-group-search .btn {
+    flex: 0 0 40px;
+    margin: 0;
+    height: 40px;
+}
+.tb-pulse .tb-laximo #qgTree .pulse-group-search .reset-button {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: var(--tb-secondary);
+    color: var(--tb-secondary-ink);
+    font-size: 21px;
+    border-radius: 10px;
+}
+.tb-pulse .tb-laximo #qgTree .pulse-group-search .reset-button[hidden] { display: none; }
+.tb-pulse .tb-laximo .vehicle-page-wrapper:has(> .float-unitlist) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 21%);
+    gap: 18px;
+    align-items: start;
+}
+.tb-pulse .tb-laximo .vehicle-page-wrapper > .xboxcontent { grid-column: 1 / -1; }
+.tb-pulse .tb-laximo .vehicle-page-wrapper > .guayaquil_categoryfloatbox { width: 100%; }
+.tb-pulse .tb-laximo .float-unitlist {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+    gap: 14px;
+}
+.tb-pulse .tb-laximo .float-unitlist > .guayaquil_floatunitlist_box {
+    position: relative;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--tb-line);
+    box-shadow: none;
+    transition: border-color .18s, box-shadow .18s;
+}
+.tb-pulse .tb-laximo .float-unitlist .guayaquil_floatunitlist_box:hover {
+    border-color: var(--tb-button);
+    box-shadow: var(--tb-shadow);
+}
+.tb-pulse .tb-laximo .float-unitlist .guayaquil_unit_icons {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    height: auto;
+    z-index: 1;
+}
+.tb-pulse .tb-laximo .float-unitlist .guayaquil_floatunitlist {
+    table-layout: fixed;
+    border: 0;
+    background: var(--tb-card);
+}
+.tb-pulse .tb-laximo .float-unitlist .guayaquil_floatunitlist img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    padding: 12px;
+    object-fit: contain;
+    background: white;
+}
+.tb-pulse .tb-laximo .float-unitlist .guayaquil_floatunitlist_title {
+    padding: 12px;
+    vertical-align: top;
+    background: var(--tb-page);
+    overflow-wrap: anywhere;
+}
+.tb-pulse .tb-laximo .float-unitlist .guayaquil_floatunitlist_title a { color: var(--tb-blue); }
+.tb-pulse .tb-laximo .float-unitlist .guayaquil_floatunitlist_box:hover .guayaquil_floatunitlist_title {
+    background: var(--tb-button);
+}
+.tb-pulse .tb-laximo .float-unitlist .guayaquil_floatunitlist_box:hover .guayaquil_floatunitlist_title a {
+    color: var(--tb-button-ink);
+}
+.tb-pulse .tb-laximo #viewtable tbody tr > td {
+    padding: 8px 5px;
+    border-bottom: 1px solid var(--tb-line);
+}
+@media (max-width: 760px) {
+    .tb-pulse .tb-laximo .vehicle-page-wrapper:has(> .float-unitlist) { grid-template-columns: minmax(0, 1fr); }
+    .tb-pulse .tb-laximo .vehicle-page-wrapper > .guayaquil_categoryfloatbox { grid-row: 2; }
+}

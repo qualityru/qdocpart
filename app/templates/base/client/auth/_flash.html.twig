@@ -1,0 +1,8 @@
+{# Flash-сообщения для auth-форм клиентской зоны. #}
+{% for type, messages in app.flashes %}
+  {% for message in messages %}
+    <div class="alert alert-{{ type == 'error' ? 'danger' : type }}" role="alert">
+      {{ message|trans }}
+    </div>
+  {% endfor %}
+{% endfor %}

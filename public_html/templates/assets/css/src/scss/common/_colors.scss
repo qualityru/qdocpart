@@ -1,0 +1,296 @@
+:root {
+
+	--ui-white: #ffffff;
+	
+	--ui-black: #000000;
+
+	--ui-dark-text-primary: rgba(0, 0, 0, 0.87);
+	--ui-dark-text-secondary: rgba(0, 0, 0, 0.54);
+	--ui-dark-text-disabled: rgba(0, 0, 0, 0.38);
+	--ui-dark-text-dividers: rgba(0, 0, 0, 0.12);
+	
+	--ui-light-text-primary: rgba(255, 255, 255, 1);
+	--ui-light-text-secondary: rgba(255, 255, 255, 0.7);
+	--ui-light-text-disabled: rgba(255, 255, 255, 0.5);
+	--ui-light-text-dividers: rgba(255, 255, 255, 0.12);
+	
+	--ui-dark-icons-active: rgba(0, 0, 0, 0.54);
+	--ui-dark-icons-inactive: rgba(0, 0, 0, 0.38);
+	
+	--ui-light-icons-active: rgba(255, 255, 255, 1);
+	--ui-light-icons-inactive: rgba(255, 255, 255, 0.5);
+	
+	--ui-red-50: #ffebee;
+	--ui-red-100: #ffcdd2;
+	--ui-red-200: #ef9a9a;
+	--ui-red-300: #e57373;
+	--ui-red-400: #ef5350;
+	--ui-red-500: #f44336;
+	--ui-red-600: #e53935;
+	--ui-red-700: #d32f2f;
+	--ui-red-800: #c62828;
+	--ui-red-900: #b71c1c;
+	--ui-red-a100: #ff8a80;
+	--ui-red-a200: #ff5252;
+	--ui-red-a400: #ff1744;
+	--ui-red-a700: #d50000;
+	
+	--ui-pink-50: #fce4ec;
+	--ui-pink-100: #f8bbd0;
+	--ui-pink-200: #f48fb1;
+	--ui-pink-300: #f06292;
+	--ui-pink-400: #ec407a;
+	--ui-pink-500: #e91e63;
+	--ui-pink-600: #d81b60;
+	--ui-pink-700: #c2185b;
+	--ui-pink-800: #ad1457;
+	--ui-pink-900: #880e4f;
+	--ui-pink-a100: #ff80ab;
+	--ui-pink-a200: #ff4081;
+	--ui-pink-a400: #f50057;
+	--ui-pink-a700: #c51162;
+	
+	--ui-purple-50: #f3e5f5;
+	--ui-purple-100: #e1bee7;
+	--ui-purple-200: #ce93d8;
+	--ui-purple-300: #ba68c8;
+	--ui-purple-400: #ab47bc;
+	--ui-purple-500: #9c27b0;
+	--ui-purple-600: #8e24aa;
+	--ui-purple-700: #7b1fa2;
+	--ui-purple-800: #6a1b9a;
+	--ui-purple-900: #4a148c;
+	--ui-purple-a100: #ea80fc;
+	--ui-purple-a200: #e040fb;
+	--ui-purple-a400: #d500f9;
+	--ui-purple-a700: #aa00ff;
+	
+	--ui-deep-purple-50: #ede7f6;
+	--ui-deep-purple-100: #d1c4e9;
+	--ui-deep-purple-200: #b39ddb;
+	--ui-deep-purple-300: #9575cd;
+	--ui-deep-purple-400: #7e57c2;
+	--ui-deep-purple-500: #673ab7;
+	--ui-deep-purple-600: #5e35b1;
+	--ui-deep-purple-700: #512da8;
+	--ui-deep-purple-800: #4527a0;
+	--ui-deep-purple-900: #311b92;
+	--ui-deep-purple-a100: #b388ff;
+	--ui-deep-purple-a200: #7c4dff;
+	--ui-deep-purple-a400: #651fff;
+	--ui-deep-purple-a700: #6200ea;
+	
+	--ui-indigo-50: #e8eaf6;
+	--ui-indigo-100: #c5cae9;
+	--ui-indigo-200: #9fa8da;
+	--ui-indigo-300: #7986cb;
+	--ui-indigo-400: #5c6bc0;
+	--ui-indigo-500: #3f51b5;
+	--ui-indigo-600: #3949ab;
+	--ui-indigo-700: #303f9f;
+	--ui-indigo-800: #283593;
+	--ui-indigo-900: #1a237e;
+	--ui-indigo-a100: #8c9eff;
+	--ui-indigo-a200: #536dfe;
+	--ui-indigo-a400: #3d5afe;
+	--ui-indigo-a700: #304ffe;
+	
+	--ui-blue-50: #e3f2fd;
+	--ui-blue-100: #bbdefb;
+	--ui-blue-200: #90caf9;
+	--ui-blue-300: #64b5f6;
+	--ui-blue-400: #42a5f5;
+	--ui-blue-500: #2196f3;
+	--ui-blue-600: #1e88e5;
+	--ui-blue-700: #1976d2;
+	--ui-blue-800: #1565c0;
+	--ui-blue-900: #0d47a1;
+	--ui-blue-a100: #82b1ff;
+	--ui-blue-a200: #448aff;
+	--ui-blue-a400: #2979ff;
+	--ui-blue-a700: #2962ff;
+	
+	--ui-light-blue-50: #e1f5fe;
+	--ui-light-blue-100: #b3e5fc;
+	--ui-light-blue-200: #81d4fa;
+	--ui-light-blue-300: #4fc3f7;
+	--ui-light-blue-400: #29b6f6;
+	--ui-light-blue-500: #03a9f4;
+	--ui-light-blue-600: #039be5;
+	--ui-light-blue-700: #0288d1;
+	--ui-light-blue-800: #0277bd;
+	--ui-light-blue-900: #01579b;
+	--ui-light-blue-a100: #80d8ff;
+	--ui-light-blue-a200: #40c4ff;
+	--ui-light-blue-a400: #00b0ff;
+	--ui-light-blue-a700: #0091ea;
+	
+	--ui-cyan-50: #e0f7fa;
+	--ui-cyan-100: #b2ebf2;
+	--ui-cyan-200: #80deea;
+	--ui-cyan-300: #4dd0e1;
+	--ui-cyan-400: #26c6da;
+	--ui-cyan-500: #00bcd4;
+	--ui-cyan-600: #00acc1;
+	--ui-cyan-700: #0097a7;
+	--ui-cyan-800: #00838f;
+	--ui-cyan-900: #006064;
+	--ui-cyan-a100: #84ffff;
+	--ui-cyan-a200: #18ffff;
+	--ui-cyan-a400: #00e5ff;
+	--ui-cyan-a700: #00b8d4;
+	
+	--ui-teal-50: #e0f2f1;
+	--ui-teal-100: #b2dfdb;
+	--ui-teal-200: #80cbc4;
+	--ui-teal-300: #4db6ac;
+	--ui-teal-400: #26a69a;
+	--ui-teal-500: #009688;
+	--ui-teal-600: #00897b;
+	--ui-teal-700: #00796b;
+	--ui-teal-800: #00695c;
+	--ui-teal-900: #004d40;
+	--ui-teal-a100: #a7ffeb;
+	--ui-teal-a200: #64ffda;
+	--ui-teal-a400: #1de9b6;
+	--ui-teal-a700: #00bfa5;
+	
+	--ui-green-50: #e8f5e9;
+	--ui-green-100: #c8e6c9;
+	--ui-green-200: #a5d6a7;
+	--ui-green-300: #81c784;
+	--ui-green-400: #66bb6a;
+	--ui-green-500: #4caf50;
+	--ui-green-600: #43a047;
+	--ui-green-700: #388e3c;
+	--ui-green-800: #2e7d32;
+	--ui-green-900: #1b5e20;
+	--ui-green-a100: #b9f6ca;
+	--ui-green-a200: #69f0ae;
+	--ui-green-a400: #00e676;
+	--ui-green-a700: #00c853;
+	
+	--ui-light-green-50: #f1f8e9;
+	--ui-light-green-100: #dcedc8;
+	--ui-light-green-200: #c5e1a5;
+	--ui-light-green-300: #aed581;
+	--ui-light-green-400: #9ccc65;
+	--ui-light-green-500: #8bc34a;
+	--ui-light-green-600: #7cb342;
+	--ui-light-green-700: #689f38;
+	--ui-light-green-800: #558b2f;
+	--ui-light-green-900: #33691e;
+	--ui-light-green-a100: #ccff90;
+	--ui-light-green-a200: #b2ff59;
+	--ui-light-green-a400: #76ff03;
+	--ui-light-green-a700: #64dd17;
+	
+	--ui-lime-50: #f9fbe7;
+	--ui-lime-100: #f0f4c3;
+	--ui-lime-200: #e6ee9c;
+	--ui-lime-300: #dce775;
+	--ui-lime-400: #d4e157;
+	--ui-lime-500: #cddc39;
+	--ui-lime-600: #c0ca33;
+	--ui-lime-700: #afb42b;
+	--ui-lime-800: #9e9d24;
+	--ui-lime-900: #827717;
+	--ui-lime-a100: #f4ff81;
+	--ui-lime-a200: #eeff41;
+	--ui-lime-a400: #c6ff00;
+	--ui-lime-a700: #aeea00;
+	
+	--ui-yellow-50: #fffde7;
+	--ui-yellow-100: #fff9c4;
+	--ui-yellow-200: #fff59d;
+	--ui-yellow-300: #fff176;
+	--ui-yellow-400: #ffee58;
+	--ui-yellow-500: #ffeb3b;
+	--ui-yellow-600: #fdd835;
+	--ui-yellow-700: #fbc02d;
+	--ui-yellow-800: #f9a825;
+	--ui-yellow-900: #f57f17;
+	--ui-yellow-a100: #ffff8d;
+	--ui-yellow-a200: #ffff00;
+	--ui-yellow-a400: #ffea00;
+	--ui-yellow-a700: #ffd600;
+	
+	--ui-amber-50: #fff8e1;
+	--ui-amber-100: #ffecb3;
+	--ui-amber-200: #ffe082;
+	--ui-amber-300: #ffd54f;
+	--ui-amber-400: #ffca28;
+	--ui-amber-500: #ffc107;
+	--ui-amber-600: #ffb300;
+	--ui-amber-700: #ffa000;
+	--ui-amber-800: #ff8f00;
+	--ui-amber-900: #ff6f00;
+	--ui-amber-a100: #ffe57f;
+	--ui-amber-a200: #ffd740;
+	--ui-amber-a400: #ffc400;
+	--ui-amber-a700: #ffab00;
+	
+	--ui-orange-50: #fff3e0;
+	--ui-orange-100: #ffe0b2;
+	--ui-orange-200: #ffcc80;
+	--ui-orange-300: #ffb74d;
+	--ui-orange-400: #ffa726;
+	--ui-orange-500: #ff9800;
+	--ui-orange-600: #fb8c00;
+	--ui-orange-700: #f57c00;
+	--ui-orange-800: #ef6c00;
+	--ui-orange-900: #e65100;
+	--ui-orange-a100: #ffd180;
+	--ui-orange-a200: #ffab40;
+	--ui-orange-a400: #ff9100;
+	--ui-orange-a700: #ff6d00;
+	
+	--ui-deep-orange-50: #fbe9e7;
+	--ui-deep-orange-100: #ffccbc;
+	--ui-deep-orange-200: #ffab91;
+	--ui-deep-orange-300: #ff8a65;
+	--ui-deep-orange-400: #ff7043;
+	--ui-deep-orange-500: #ff5722;
+	--ui-deep-orange-600: #f4511e;
+	--ui-deep-orange-700: #e64a19;
+	--ui-deep-orange-800: #d84315;
+	--ui-deep-orange-900: #bf360c;
+	--ui-deep-orange-a100: #ff9e80;
+	--ui-deep-orange-a200: #ff6e40;
+	--ui-deep-orange-a400: #ff3d00;
+	--ui-deep-orange-a700: #dd2c00;
+	
+	--ui-brown-50: #efebe9;
+	--ui-brown-100: #d7ccc8;
+	--ui-brown-200: #bcaaa4;
+	--ui-brown-300: #a1887f;
+	--ui-brown-400: #8d6e63;
+	--ui-brown-500: #795548;
+	--ui-brown-600: #6d4c41;
+	--ui-brown-700: #5d4037;
+	--ui-brown-800: #4e342e;
+	--ui-brown-900: #3e2723;
+	
+	--ui-grey-50: #fafafa;
+	--ui-grey-100: #f5f5f5;
+	--ui-grey-200: #eeeeee;
+	--ui-grey-300: #e0e0e0;
+	--ui-grey-400: #bdbdbd;
+	--ui-grey-500: #9e9e9e;
+	--ui-grey-600: #757575;
+	--ui-grey-700: #616161;
+	--ui-grey-800: #424242;
+	--ui-grey-900: #212121;
+	
+	--ui-blue-grey-50: #eceff1;
+	--ui-blue-grey-100: #cfd8dc;
+	--ui-blue-grey-200: #b0bec5;
+	--ui-blue-grey-300: #90a4ae;
+	--ui-blue-grey-400: #78909c;
+	--ui-blue-grey-500: #607d8b;
+	--ui-blue-grey-600: #546e7a;
+	--ui-blue-grey-700: #455a64;
+	--ui-blue-grey-800: #37474f;
+	--ui-blue-grey-900: #263238;
+
+}

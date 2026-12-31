@@ -1,0 +1,81 @@
+.dp-navbar {
+
+	--border-button-radius: 4px;
+	--padding-menu-button: 6px 12px;
+
+	background-color: transparent;
+	min-height: auto;
+
+	&-brand {
+		align-items: stretch;
+		display: flex;
+		flex-shrink: 0;
+		min-height: 40px;
+	}
+
+	&-nav {
+		display: flex;
+		flex-wrap: wrap;
+		padding: 0;
+		margin: 0;
+		list-style: none;
+	}
+
+	&-start {
+		display: flex;
+		justify-content: flex-start;
+	}
+
+	&-end {
+		display: flex;
+		justify-content: flex-end;
+		margin-left: auto;
+	}
+
+	&-item,
+	&-link {
+		color: var(--template-navbar-color);
+	}
+
+	&-item {
+		flex-grow: 0;
+		flex-shrink: 0;
+		padding: 0;
+		align-items: stretch;
+		position: relative;
+
+		& > a,
+		& > span {
+			padding: var(--padding-menu-button);
+			display: flex;
+		}
+
+		a {
+			text-decoration: none;
+		}
+
+		&.has-dropdown {
+			& > .dp-navbar-link {
+				padding: var(--padding-menu-button);
+				padding-inline-end: 2.1em;
+			}
+		}
+
+		&:hover {
+			& > .dp-navbar-dropdown {
+				display: block;
+				margin-top: 0;
+				opacity: 1;
+				visibility: visible;
+			}
+		}
+	}
+
+	&.is-flex {
+		display: flex;
+	}
+
+	&.align-center {
+		align-items: center;
+	}
+}

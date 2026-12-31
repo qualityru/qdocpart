@@ -1,0 +1,221 @@
+notification.email.footer: "Это письмо сформировано автоматически.\nПожалуйста, не отвечайте на него."
+notification.email.plain_text_fallback: 'Содержимое письма недоступно. Разрешите HTML-контент в почтовом клиенте.'
+
+notification.sms.error.smtp_not_configured: 'SMTP не настроен для отправки SMS'
+notification.sms.error.emulator_email_invalid: 'Укажите корректный E-mail в настройках SMS-эмулятора'
+notification.sms.error.invalid_payload: 'Некорректные данные SMS'
+notification.sms.error.transport_failed: 'Не удалось отправить письмо SMS-эмулятора'
+notification.sms.error.unsupported_handler: 'SMS-оператор не поддерживается'
+
+api.notification.send.success.queued: 'Уведомление поставлено в очередь'
+api.notification.send.success.sent: 'Уведомление отправлено'
+api.notification.send.error.partial_failure: 'Не все каналы доставили уведомление'
+api.notification.send.error.missing_code: 'Не указан code уведомления'
+api.notification.send.error.invalid_variables: 'Некорректный формат variables'
+api.notification.send.error.invalid_recipients: 'Некорректный формат recipients'
+api.notification.send.error.missing_recipients: 'Не указаны получатели'
+api.notification.send.error.invalid_attachment: 'Вложение должно содержать абсолютный path'
+api.notification.send.error.not_found: 'Уведомление %code% не найдено'
+
+topbar.comms.link_title: 'Перейти на страницу контроля способов связи'
+
+topbar.comms.email.state.ok: "E-mail-уведомления\nнастроены корректно"
+topbar.comms.email.state.stale: "E-mail-уведомления\nработают (перепроверьте)"
+topbar.comms.email.state.broken: "E-mail-уведомления\nне работают"
+topbar.comms.email.state.unchecked: "E-mail-уведомления\nнастроены, но не проверены"
+
+topbar.comms.sms.state.ok: "SMS-уведомления\nнастроены корректно"
+topbar.comms.sms.state.stale: "SMS-уведомления\nработают (перепроверьте)"
+topbar.comms.sms.state.broken: "SMS-уведомления\nне работают"
+topbar.comms.sms.state.unchecked: "SMS-уведомления\nнастроены, но не проверены"
+
+topbar.stock.limited.title: 'Товары с критическим минимальным остатком'
+topbar.stock.bad.title: 'Складские записи с ценой <= 0 и наличием <= 0'
+topbar.stock.zero_price.title: 'Складские записи с ценой > 0 и наличием <= 0'
+
+topbar.usermanager.title: 'Пользователи'
+topbar.usermanager.add_user.title: 'Добавить пользователя'
+topbar.orders.items.title: 'Позиции заказов'
+topbar.orders.carts.title: 'Корзины'
+topbar.finance.operations.title: 'Операции по счетам'
+
+topbar.vin.title: 'Запросы VIN'
+topbar.order_messages.title: 'Заказы с непрочитанными сообщениями'
+topbar.orders.title: 'Заказы'
+topbar.for_paid_orders.title: 'Заказы, требующие обработки'
+topbar.return_messages.title: 'Возвраты с непрочитанными сообщениями'
+topbar.returns.title: 'Возвраты'
+
+topbar.client_site.title: 'Открыть клиентский сайт'
+topbar.logout.title: 'Выйти'
+
+admin_banner.dismiss: 'Больше не показывать'
+
+endpoint.error.access_denied: 'Доступ запрещён'
+endpoint.error.unauthenticated: 'Требуется авторизация'
+endpoint.error.handler_not_found: 'Обработчик запроса не найден'
+endpoint.error.not_found: 'API-endpoint не найден'
+endpoint.error.ajax_not_found: 'AJAX-endpoint не найден'
+endpoint.error.csrf_invalid: 'Недействительный CSRF-токен. Обновите страницу и попробуйте снова.'
+endpoint.error.rate_limit_exceeded: 'Превышен лимит запросов API-ключа'
+
+api.hello.message: 'Привет, мир'
+
+api.config.env.success: 'Записано параметров: %count%'
+api.config.env.error.empty_payload: 'Не переданы параметры для записи'
+api.config.env.error.invalid_payload: 'Некорректный формат запроса: укажите values или пару name/value'
+api.config.env.error.invalid_name: 'Некорректное имя ENV-параметра'
+api.config.env.error.invalid_value: 'Некорректное значение параметра %name%'
+
+config.env_file.error.invalid_name: 'Некорректное имя ENV-параметра: %name%'
+config.env_file.error.forbidden_value_characters: 'Значение параметра %name% содержит недопустимые символы'
+config.env_file.error.read_failed: 'Не удалось прочитать файл %path%'
+config.env_file.error.invalid_format: 'Подготовленный файл имеет некорректный формат: %error%'
+config.env_file.error.value_not_applied: 'Значение параметра %name% не было применено'
+config.env_file.error.backup_failed: 'Не удалось создать резервную копию %path%'
+config.env_file.error.temporary_file_failed: 'Не удалось создать временный файл в %path%'
+config.env_file.error.write_failed: 'Не удалось записать файл %path%'
+config.env_file.error.lock_failed: 'Не удалось получить блокировку %path%'
+
+form.error.csrf_invalid: 'Недействительный CSRF-токен. Обновите страницу и попробуйте снова.'
+
+system_access.saved: 'Настройки доступа сохранены'
+system_access.error.csrf: 'Недействительный CSRF-токен. Обновите страницу и попробуйте снова.'
+system_access.error.invalid_payload: 'Некорректные данные формы'
+system_access.error.unknown_group: 'Указана несуществующая группа пользователей (id: %group%)'
+system_access.error.invalid_group_for_route: 'Группа %group% недоступна для маршрута %route%'
+system_access.error.self_lock: 'Нельзя себе закрыть доступ к данному разделу'
+
+topbar.visible_from.always: 'Всегда'
+topbar.visible_from.sm: 'От 576px (sm)'
+topbar.visible_from.md: 'От 768px (md)'
+topbar.visible_from.lg: 'От 992px (lg)'
+topbar.visible_from.xl: 'От 1200px (xl)'
+topbar.visible_from.xxl: 'От 1400px (xxl)'
+
+admin.auth.heading: 'Аутентификация'
+admin.auth.lead.default: 'Войдите в панель управления'
+admin.auth.footer.tagline: 'система управления интернет-магазином'
+admin.auth.footer.company: 'ООО «Интаск»'
+
+admin.auth.action.back_to_sign_in: 'Вернуться ко входу'
+
+admin.auth.field.contact: 'E-mail или телефон'
+admin.auth.field.contact_placeholder: 'email@example.com или +7 (999) 999-99-99'
+admin.auth.field.contact_hint: 'Вы можете войти по email или номеру телефона'
+admin.auth.field.password: 'Пароль'
+
+admin.auth.contact_type.email: 'E-mail'
+admin.auth.contact_type.phone: 'Телефон'
+
+admin.auth.sign_in.heading: 'Вход в панель управления'
+admin.auth.sign_in.lead: 'Введите логин и пароль для доступа к админ-зоне'
+admin.auth.sign_in.remember_me: 'Запомнить меня'
+admin.auth.sign_in.forgot_password: 'Забыли пароль?'
+admin.auth.sign_in.submit: 'Войти'
+
+admin.auth.forgot_password.heading: 'Восстановление пароля'
+admin.auth.forgot_password.lead: 'Укажите e-mail или телефон — мы отправим инструкцию по сбросу пароля'
+admin.auth.forgot_password.contact_type: 'Способ связи'
+admin.auth.forgot_password.contact: 'E-mail или телефон'
+admin.auth.forgot_password.submit: 'Отправить'
+admin.auth.forgot_password.success.request_accepted: 'Если указанный аккаунт существует, мы отправили инструкцию по восстановлению пароля'
+admin.auth.forgot_password.success.sms_code_sent: 'На указанный телефон отправлен код восстановления пароля. Введите его в форме ниже'
+admin.auth.forgot_password.error.contact_required: 'Укажите e-mail или телефон'
+admin.auth.forgot_password.error.rate_limit: 'Запрос уже отправлен. Повторите попытку через 5 минут'
+admin.auth.forgot_password.error.send_failed: 'Не удалось отправить письмо. Проверьте настройки почты или повторите попытку позже'
+admin.auth.forgot_password.error.send_failed_sms: 'Не удалось отправить SMS. Проверьте настройки SMS-оператора или повторите попытку позже'
+admin.auth.forgot_password.error.invalid_request: 'Некорректный запрос восстановления пароля'
+
+admin.auth.notification.reset_link_anchor: 'Нажмите на эту ссылку для получения нового пароля'
+
+admin.auth.reset_password.heading: 'Новый пароль'
+admin.auth.reset_password.lead: 'Придумайте новый пароль для входа в панель управления'
+admin.auth.reset_password.code: 'Код подтверждения'
+admin.auth.reset_password.code_placeholder: 'Код из письма или SMS'
+admin.auth.reset_password.password: 'Новый пароль'
+admin.auth.reset_password.password_confirm: 'Повторите пароль'
+admin.auth.reset_password.submit: 'Сохранить пароль'
+admin.auth.reset_password.success.password_saved: 'Новый пароль сохранён. Теперь вы можете войти'
+admin.auth.reset_password.error.invalid_request: 'Некорректный запрос. Запросите восстановление пароля заново'
+admin.auth.reset_password.error.password_required: 'Укажите новый пароль и подтверждение'
+admin.auth.reset_password.error.password_mismatch: 'Пароли не совпадают'
+admin.auth.reset_password.error.password_too_short: 'Пароль должен содержать не менее %min% символов'
+admin.auth.reset_password.error.invalid_code: 'Код подтверждения указан неверно. Запросите восстановление пароля заново'
+admin.auth.reset_password.error.code_expired: 'Время восстановления пароля истекло. Запросите восстановление заново'
+admin.auth.reset_password.request_again: 'Запросить сброс снова'
+
+admin.auth.two_factor.heading: 'Двухфакторная аутентификация'
+admin.auth.two_factor.lead: 'Введите код подтверждения, отправленный на ваш e-mail или телефон'
+admin.auth.two_factor.code: 'Код подтверждения'
+admin.auth.two_factor.code_placeholder: '000000'
+admin.auth.two_factor.submit: 'Подтвердить'
+admin.auth.two_factor.resend: 'Отправить код повторно'
+admin.auth.two_factor.success.sent: 'Код двухфакторной аутентификации отправлен'
+admin.auth.two_factor.success.verified: 'Двухфакторная аутентификация успешно пройдена'
+admin.auth.two_factor.hint.email: 'Код отправлен на ваш e-mail'
+admin.auth.two_factor.hint.phone: 'Код отправлен на ваш телефон'
+admin.auth.two_factor.error.invalid_request: 'Некорректный запрос'
+admin.auth.two_factor.error.code_required: 'Введите код подтверждения'
+admin.auth.two_factor.error.invalid_code: 'Неверный код. Попробуйте ещё раз'
+admin.auth.two_factor.error.expired: 'Срок действия кода истёк. Запросите новый код'
+admin.auth.two_factor.error.attempts_exhausted: 'Превышено число попыток. Войдите заново'
+admin.auth.two_factor.error.rate_limit: 'Повторная отправка кода возможна через несколько минут'
+admin.auth.two_factor.error.send_failed: 'Не удалось отправить код на e-mail'
+admin.auth.two_factor.error.send_failed_sms: 'Не удалось отправить код по SMS'
+
+client.auth.heading: 'Аккаунт'
+client.auth.lead.default: 'Вход на сайт'
+client.auth.action.back_to_sign_in: 'Вернуться ко входу'
+
+client.auth.foundation.notice: 'Symfony client auth в режиме задела. Рабочий контур — legacy.'
+client.auth.foundation.not_active: 'Symfony client auth ещё не включён. Используйте legacy-страницы.'
+client.auth.foundation.use_legacy_login: 'Вход (legacy)'
+client.auth.foundation.use_legacy_forgot_password: 'Восстановление пароля (legacy)'
+
+client.auth.field.contact: 'E-mail или телефон'
+client.auth.field.contact_placeholder: 'email@example.com или +7 (999) 999-99-99'
+client.auth.field.contact_hint: 'Вы можете войти по email или номеру телефона'
+client.auth.field.password: 'Пароль'
+
+client.auth.sign_in.heading: 'Вход'
+client.auth.sign_in.lead: 'Введите логин и пароль для доступа к аккаунту'
+client.auth.sign_in.remember_me: 'Запомнить меня'
+client.auth.sign_in.forgot_password: 'Забыли пароль?'
+client.auth.sign_in.submit: 'Войти'
+
+client.auth.forgot_password.heading: 'Восстановление пароля'
+client.auth.forgot_password.lead: 'Укажите e-mail или телефон — мы отправим инструкцию по сбросу пароля'
+client.auth.forgot_password.submit: 'Отправить'
+client.auth.forgot_password.success.request_accepted: 'Если указанный аккаунт существует, мы отправили инструкцию по восстановлению пароля'
+client.auth.forgot_password.success.sms_code_sent: 'На указанный телефон отправлен код восстановления пароля. Введите его в форме ниже'
+client.auth.forgot_password.error.contact_required: 'Укажите e-mail или телефон'
+client.auth.forgot_password.error.rate_limit: 'Запрос уже отправлен. Повторите попытку через 5 минут'
+client.auth.forgot_password.error.send_failed: 'Не удалось отправить письмо. Проверьте настройки почты или повторите попытку позже'
+client.auth.forgot_password.error.send_failed_sms: 'Не удалось отправить SMS. Проверьте настройки SMS-оператора или повторите попытку позже'
+client.auth.forgot_password.error.invalid_request: 'Некорректный запрос восстановления пароля'
+
+client.auth.notification.reset_link_anchor: 'Нажмите на эту ссылку для получения нового пароля'
+
+client.auth.reset_password.heading: 'Новый пароль'
+client.auth.reset_password.lead: 'Придумайте новый пароль для входа на сайт'
+client.auth.reset_password.code: 'Код подтверждения'
+client.auth.reset_password.code_placeholder: 'Код из письма или SMS'
+client.auth.reset_password.password: 'Новый пароль'
+client.auth.reset_password.password_confirm: 'Повторите пароль'
+client.auth.reset_password.submit: 'Сохранить пароль'
+client.auth.reset_password.success.password_saved: 'Новый пароль сохранён. Теперь вы можете войти'
+client.auth.reset_password.error.invalid_request: 'Некорректный запрос. Запросите восстановление пароля заново'
+client.auth.reset_password.error.password_required: 'Укажите новый пароль и подтверждение'
+client.auth.reset_password.error.password_mismatch: 'Пароли не совпадают'
+client.auth.reset_password.error.password_too_short: 'Пароль должен содержать не менее %min% символов'
+client.auth.reset_password.error.invalid_code: 'Код подтверждения указан неверно. Запросите восстановление пароля заново'
+client.auth.reset_password.error.code_expired: 'Время восстановления пароля истекло. Запросите восстановление заново'
+client.auth.reset_password.request_again: 'Запросить сброс снова'
+
+client.auth.two_factor.heading: 'Двухфакторная аутентификация'
+client.auth.two_factor.lead: 'Введите код подтверждения, отправленный на ваш e-mail или телефон'
+client.auth.two_factor.code: 'Код подтверждения'
+client.auth.two_factor.code_placeholder: '000000'
+client.auth.two_factor.submit: 'Подтвердить'
+client.auth.two_factor.resend: 'Отправить код повторно'

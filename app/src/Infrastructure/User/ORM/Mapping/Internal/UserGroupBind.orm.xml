@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Infrastructure\User\ORM\Entity\UserGroupBind" table="users_groups_bind">
+        <options>
+            <option name="comment">Карта привязки пользователей к группам (Пакет Пользователи)</option>
+        </options>
+
+        <indexes>
+            <index name="x__user_id" columns="user_id"/>
+        </indexes>
+
+        <id name="id" column="record_id" type="integer">
+            <generator strategy="AUTO"/>
+            <options>
+                <option name="comment">ID табличной записи</option>
+            </options>
+        </id>
+
+        <field name="userId" column="user_id" type="integer" nullable="true">
+            <options>
+                <option name="comment">ID пользователя</option>
+            </options>
+        </field>
+
+        <field name="groupId" column="group_id" type="integer" nullable="true">
+            <options>
+                <option name="comment">ID группы</option>
+            </options>
+        </field>
+    </entity>
+</doctrine-mapping>

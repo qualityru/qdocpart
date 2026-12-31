@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    {{ include('_partials/csrf_meta.html.twig') }}
+    <title>{{ webPage.getTitleTag }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ webPage.getMetaDescriptionTag }}">
+    <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+    <header style="padding: 1rem 1.5rem; border-bottom: 1px solid #e5e7eb;">
+        <a href="{{ webPage.data.homeUrl }}" style="color: inherit; font-weight: 700; text-decoration: none;">Docpart</a>
+        {% if webPage.contextData is not null and webPage.contextData.authenticated %}
+            <span style="float: right; color: #6b7280; font-size: 0.875rem;">{{ webPage.contextData.userDisplayName }}</span>
+        {% endif %}
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer style="padding: 1rem; text-align: center; color: #6b7280; font-size: 0.875rem; border-top: 1px solid #e5e7eb;">
+        &copy; {{ 'now'|date('Y') }} Docpart
+    </footer>
+
+    <script src="/templates/base/admin/docpart/js/docpart-csrf.js"></script>
+</body>
+</html>

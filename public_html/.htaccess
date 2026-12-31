@@ -1,0 +1,32 @@
+
+AddDefaultCharset UTF-8
+php_value error_reporting 24565
+
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{HTTP:Authorization} .+
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%0]
+
+DirectorySlash Off
+
+RewriteCond %{HTTP_HOST} ^www\.(.*)$
+RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
+
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{REQUEST_URI} ^/cp/?$ [OR]
+RewriteCond %{REQUEST_URI} ^/cp/index\.html$ 
+RewriteRule ^ index.php [L]
+
+RewriteRule ^katalog-laximo/?$ content/laximo/index.php [QSA,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
+
+
+php_value auto_prepend_file "/var/www/html/public_html/bootstrap_session.php"
+DirectoryIndex index.php index.html

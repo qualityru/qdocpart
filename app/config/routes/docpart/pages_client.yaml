@@ -1,0 +1,126 @@
+# Docpart: маршруты страниц клиентской зоны (system routes)
+
+
+# -------------------------------
+# Главная страница
+# main_page:
+#     path:       /
+#     controller: App\Controller\Docpart\DocpartTestController::index
+#     methods:    GET|HEAD|POST
+#     trailing_slash_on_root: false
+# Один из статических системных маршрутов (Корзина)
+# some_static_system_func:
+#     path:       /shop/cart
+#     controller: App\Controller\Docpart\DocpartTestController::some_static_system_func_controller
+#     methods:    GET|HEAD|POST
+#     trailing_slash_on_root: false
+# Категория товаров (КОРЕНЬ)
+# shop_category_root:
+#     path:       /category
+#     controller: App\Controller\Docpart\DocpartTestController::shop_category_root_controller
+#     trailing_slash_on_root: false
+#     methods:    GET|HEAD|POST
+# Категория товаров (может иметь вложенность)
+# shop_category:
+#     path:       /category/{req}
+#     controller: App\Controller\Docpart\DocpartTestController::shop_category_controller
+#     methods:    GET|HEAD|POST
+#     requirements:
+#       req: ".*"
+#     trailing_slash_on_root: false
+# Товар (КОРЕНЬ)
+# shop_product_root:
+#     path:       /product
+#     controller: App\Controller\Docpart\DocpartTestController::shop_product_root_controller
+#     methods:    GET|HEAD|POST
+#     trailing_slash_on_root: false
+# Товар (НЕ МОЖЕТ иметь вложенность)
+# shop_product:
+#     path:       /product/{slug}
+#     controller: App\Controller\Docpart\DocpartTestController::shop_product_controller
+#     methods:    GET|HEAD|POST
+#     trailing_slash_on_root: false
+# Одна из страниц проценки. Страниц проценки несколько: запрос артикула, уточнение производителя, конкретный товар и т.д. Здесь пока приведен тестовый пример.
+# shop_article_search:
+#     path:       /article/{slug}
+#     controller: App\Controller\Docpart\DocpartTestController::shop_article_search_controller
+#     methods:    GET|HEAD|POST
+#     trailing_slash_on_root: false
+# После переезда из legacy в Symfony, главная страница клиентской части будет здесь - в статическом роутинге. И ее можно будет настраивать через отдельный функционал в ПУ - как задумает разработчик - указывать страницу из дерева content, указывать блоки для вывода и т.д. При этом настройка прав доступа будет именно через system_access, и данные для формирования хлебных крошек будут браться отсюда. Это больше соответствует древовидной структуре страниц. Используемый в legacy подход неправильный, т.к. там главная страница находится на одном уровне с вложенными, что расходится с логикой.
+page_client_root:
+    path:       /
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ClientController::ClientRootPage
+    trailing_slash_on_root: false
+    methods:    GET|HEAD|POST
+    defaults:
+        _system: true
+        _deny_behavior: 403
+        _category: general_system_for_client
+        _h1: "Главная"
+        _title: "Главная"
+        _meta_description: "Главная"
+        _meta_keywords: "Главная"
+        _meta_author: "Docpart"
+        _lookup: App\Infrastructure\WebApp\Page\Lookup\SystemStaticPathWebPageLookup
+        _builder: App\Application\WebApp\Page\Builder\ClientMainWebPageBuilder
+# Guest auth клиентской зоны (задел; см. doc/AUTH_MODULE.md § Client-зона). ДО page_client_content.
+# Форма входа (Symfony Security: firewall client, check_path /login)
+page_client_login:
+    path:       /login
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ClientAuthController::login
+    trailing_slash_on_root: false
+    methods:    GET|POST
+    defaults:
+        _auth_guest_only: true
+        _auth_guest_redirect: page_client_root
+# Запрос восстановления пароля
+page_client_forgot_password:
+    path:       /forgot-password
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ClientAuthController::forgotPassword
+    trailing_slash_on_root: false
+    methods:    GET|POST
+    defaults:
+        _auth_guest_only: true
+        _auth_guest_redirect: page_client_root
+# Установка нового пароля после сброса
+page_client_reset_password:
+    path:       /forgot-password/reset
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ClientAuthController::resetPassword
+    trailing_slash_on_root: false
+    methods:    GET|POST
+    defaults:
+        _auth_guest_only: true
+        _auth_guest_redirect: page_client_root
+# Двухфакторная аутентификация (задел)
+page_client_two_factor:
+    path:       /two-factor
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ClientAuthController::twoFactor
+    trailing_slash_on_root: false
+    methods:    GET|POST
+    defaults:
+        _auth_guest_only: true
+        _auth_guest_redirect: page_client_root
+# Повторная отправка кода 2FA
+page_client_two_factor_resend:
+    path:       /two-factor/resend
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ClientAuthController::twoFactorResend
+    trailing_slash_on_root: false
+    methods:    POST
+    defaults:
+        _auth_guest_only: true
+        _auth_guest_redirect: page_client_root
+# Все остальные (страницы из таблицы content). Уже рабочий (есть доменная сущность Content с репозиторием, есть lookup, есть Builder). Но, будет использоваться с началом реализации клиентской части сайта на Symfony
+page_client_content:
+    path: /{req}
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ContentController::content
+    requirements:
+        # ОБРАТИЬ ВНИМАНИЕ! При req: ".*" - даже обращения к статике (css, js, img и т.д. - шли бы через этот маршрут). Поэтому - иметь ввиду принципы роутинга Symfony
+        req: "^(?!api/)(?!ajax/)(?!backend/)(?!.*\\.[A-Za-z0-9]{1,10}/?$).+"
+    trailing_slash_on_root: false
+    methods:    GET|HEAD|POST
+    defaults:
+        _system: false
+        # TODO: добавить настройку _deny_behavior на уровне таблицы content для пользовательских страниц, когда полностью переедем на Symfony
+        _deny_behavior: 403
+        _lookup: App\Infrastructure\WebApp\Page\Lookup\ContentWebPageLookup
+        _builder: App\Application\WebApp\Page\Builder\ContentWebPageBuilder

@@ -1,0 +1,325 @@
+<?php
+/**
+ * Страница редактирования config.php
+ * 
+*/
+defined('_ASTEXE_') or die('No access');
+
+require_once($_SERVER['DOCUMENT_ROOT'].'/'.$DP_Config->backend_dir.'/'."content/control/dp_configeditor.php");
+require_once($_SERVER['DOCUMENT_ROOT'].'/'.$DP_Config->backend_dir.'/'."content/control/dp_config_env_api.php");
+?>
+
+<?php
+require_once($_SERVER['DOCUMENT_ROOT'].'/'.$DP_Config->backend_dir.'/content/control/laximo_settings.php');
+if (isset($_POST['save_laximo'])) { laximo_save_settings(); }
+require_once $_SERVER['DOCUMENT_ROOT'] . '/' . $DP_Config->backend_dir . '/content/control/partsindex_settings.php';
+if (isset($_POST['save_partsindex'])) { partsindex_save_settings(); }
+//ИЗМЕНЕНИЕ config.php
+//DP_ConfigEditor::setParameter('site_name_first', 'false');
+
+//ПЕРЕХОД ПОСЛЕ НАЖАТИЯ "СОХРАНИТЬ"
+if(!empty($_POST["save_config"]))
+{
+	// -------------------------------------------------------------------------------
+	//Защита от CSRF-атак
+	require_once($_SERVER["DOCUMENT_ROOT"]."/content/users/stop_csrf.php");
+	// -------------------------------------------------------------------------------
+	
+	
+	//Для возможности работы с настройками только определенной группы
+	$need_config_group = 0;//Работаем со всеми настройками
+	if( isset($_POST['need_config_group']) )
+	{
+		$need_config_group = (int)$_POST['need_config_group'];
+	}
+	if( $need_config_group < 0 )
+	{
+		$need_config_group = 0;
+	}
+	
+	
+	$env_values_to_write = array();
+
+    //Получаем перечень всех параметров:
+	$config_parameters_query = $db_link->prepare("SELECT * FROM `config_items`;");
+    $config_parameters_query->execute();
+    while( $item = $config_parameters_query->fetch() )
+    {
+		//Если работаем только с настройками определенной группы, то, настройки других групп пропускаем
+		if( $need_config_group > 0 && $item['config_group'] != $need_config_group )
+		{
+			continue;
+		}
+		
+		//Если настройка скрыта, тоже пропускаем (поменять ее значение можно только напрямую отредактировав файл конфига)
+		if( $item['visible'] != 1 )
+		{
+			continue;
+		}
+		
+		$storage = isset($item['storage']) ? (string) $item['storage'] : 'php';
+		$value = trim($_POST[$item["name"]]);
+
+		//Параметры из ENV пишем пакетом через API Symfony, не в config.php
+		if( $storage === 'env' )
+		{
+			if( $item["type"] == "password" && $value == "" )
+			{
+				continue;
+			}
+
+			$env_name = isset($item['env_name']) ? trim((string) $item['env_name']) : '';
+			if( $env_name == "" )
+			{
+				continue;
+			}
+
+			//Для .env.local убираем только переводы строк — остальное хранится как есть
+			$value = str_replace(array("\r", "\n", "\0"), "", $value);
+
+			if( $item["type"] == "checkbox" )
+			{
+				$value = filter_var($value, FILTER_VALIDATE_BOOLEAN) ? '1' : '0';
+			}
+
+			$env_values_to_write[$env_name] = $value;
+			continue;
+		}
+
+		if( $item["htmlentities"] == 1 )
+		{
+			$value = htmlentities($value);
+		}
+		
+		$value = str_replace("'", "&#039;", $value);
+		$value = str_replace('"', "&quot;", $value);
+		$value = str_replace(array("\r", "\n", "\t"), "", $value);
+		
+		//Предотвращаем запись в config.php операторов начала и конца php-скрипта:
+		do
+		{
+			$value = str_replace('<?', '[CODE]', $value);
+		}while( strpos($value, '<?') !== false );
+		do
+		{
+			$value = str_replace('?>', '[/CODE]', $value);
+		}while( strpos($value, '?>') !== false );
+		
+        //С некоторыми типами параметров необходимо работать особым образом:
+        if($item["type"]=="password")//Для паролей: если передан пустой - оставляем как есть
+        {
+            if( $value != "" ) DP_ConfigEditor::setParameter($item["name"], $value);
+        }
+        else if($item["type"]=="checkbox")//Для чекбоксов приводим к булевому типу
+        {
+            DP_ConfigEditor::setParameter($item["name"], filter_var($value, FILTER_VALIDATE_BOOLEAN));
+        }
+        else//Для все остальных типов - как есть
+        {
+            DP_ConfigEditor::setParameter($item["name"], $value);
+        }
+    }
+
+	if( $env_values_to_write !== array() )
+	{
+		$env_write_result = DP_ConfigEnvApiClient::writeValues($env_values_to_write);
+		if( empty($env_write_result['ok']) )
+		{
+			$error_message = !empty($env_write_result['message']) ? $env_write_result['message'] : 'Ошибка записи ENV-параметров';
+			$need_config_group_arg = "";
+			if( $need_config_group > 0 )
+			{
+				$need_config_group_arg = "&need_config_group=".$need_config_group;
+			}
+			?>
+			<script>
+				location="<?php echo $DP_Config->domain_path.$DP_Config->backend_dir; ?>/control/config?error_message=<?php echo urlencode($error_message).$need_config_group_arg; ?>";
+			</script>
+			<?php
+			exit();
+		}
+	}
+    
+    
+    $success_message = "Выполнено!";
+	$need_config_group_arg = "";
+	if( $need_config_group > 0 )
+	{
+		$need_config_group_arg = "&need_config_group=".$need_config_group;
+	}
+    ?>
+    <script>
+        location="<?php echo $DP_Config->domain_path.$DP_Config->backend_dir; ?>/control/config?success_message=<?php echo $success_message.$need_config_group_arg; ?>";
+    </script>
+    <?php
+    exit();
+}
+else//Если нет перехода после нажатия "Сохранить" - выводим форму с настройками
+{
+	//Для работы с пользователем
+	require_once( $_SERVER['DOCUMENT_ROOT']."/content/users/dp_user.php" );
+	$user_session = DP_User::getAdminSession();
+    laximo_settings_panel($user_session);
+    partsindex_settings_panel($user_session);
+    ?>
+    
+    <?php
+        require_once($_SERVER['DOCUMENT_ROOT'].'/'.$DP_Config->backend_dir.'/'."content/control/actions_alert.php");//Вывод сообщений о результатах действий
+    ?>
+	
+	
+	<div class="col-lg-12">
+		<div class="hpanel">
+			<div class="panel-heading hbuilt">
+				Действия
+			</div>
+			<div class="panel-body">
+				<a class="panel_a" href="javascript:void(0);" onclick="save_config();">
+					<div class="panel_a_img" style="background: url('/<?php echo $DP_Config->backend_dir; ?>/templates/<?php echo $DP_Template->name; ?>/images/save.png') 0 0 no-repeat;"></div>
+					<div class="panel_a_caption">Сохранить</div>
+				</a>
+				
+				<a class="panel_a" href="/<?php echo $DP_Config->backend_dir?>">
+					<div class="panel_a_img" style="background: url('/<?php echo $DP_Config->backend_dir; ?>/templates/<?php echo $DP_Template->name; ?>/images/power_off.png') 0 0 no-repeat;"></div>
+					<div class="panel_a_caption">Выход</div>
+				</a>
+			</div>
+		</div>
+	</div>
+	
+	
+	<div class="col-lg-12 text-right">
+		<a class="btn btn-ar btn-primary" href="javascript:void(0);" onclick="$('.showhide').click();">Свернуть / Развернуть блоки</a>
+		<br/>
+		<br/>
+	</div>
+    
+	
+    <script>
+    //Метод отправки формы
+    function save_config()
+    {
+        document.forms["save_config_form"].submit();//Переход
+    }
+    </script>
+    
+    
+    
+    
+    <?php
+    $tabs = array();
+    
+	//Для возможности работы с настройками ТОЛЬКО определенной группы
+	$need_config_group = 0;//Отображаем настройки для всех групп
+	if( isset($_GET["need_config_group"]) )
+	{
+		$need_config_group = (int)$_GET["need_config_group"];
+	}
+	if( $need_config_group < 0 )
+	{
+		$need_config_group = 0;
+	}
+	
+    //Получаем перечнь групп параметров config.php:
+	$config_groups_query = $db_link->prepare('SELECT * FROM `config_groups` WHERE `visible` = ? ORDER BY `order` ASC;');
+    $config_groups_query->execute(array(1));
+    while( $group = $config_groups_query->fetch() )
+    {
+		//Если работаем с определенной группой, то, остальные пропускам
+		if( $need_config_group > 0 && $group["id"] != $need_config_group )
+		{
+			continue;
+		}
+		
+		
+        $tabs[(string)$group["id"]] = array("caption"=>$group["caption"], "items"=>array());
+    }
+    
+    //Получаем перечень всех параметров:
+	$config_parameters_query = $db_link->prepare("SELECT * FROM `config_items` WHERE `visible` = ? ORDER BY `order` ASC;");
+    $config_parameters_query->execute(array(1));
+    while( $item = $config_parameters_query->fetch() )
+    {
+		//Если работаем с определенной группой, то, остальные пропускам
+		if( $need_config_group > 0 && $item["config_group"] != $need_config_group )
+		{
+			continue;
+		}
+		
+		if( !isset($tabs[(string)$item["config_group"]]["items"]) )
+		{
+			$tabs[(string)$item["config_group"]]["items"] = array();
+		}
+		
+        array_push($tabs[(string)$item["config_group"]]["items"], $item);
+    }
+    
+    ?>
+    <form method="POST" name="save_config_form">
+	<input type="hidden" name="csrf_guard_key" value="<?php echo $user_session["csrf_guard_key"]; ?>" />
+    <input type="hidden" name="save_config" value="save_config" />
+    <input type="hidden" name="need_config_group" value="<?php echo $need_config_group; ?>" />
+    <?php
+    
+    require_once($_SERVER['DOCUMENT_ROOT'].'/'.$DP_Config->backend_dir.'/'."content/control/get_widget.php");//Скрипт для получения html-кода виджетов различных типов
+    
+    //Выводим перечень задач на страницу:
+    foreach($tabs as $key => $tab)
+    {
+        ?>
+		
+		<div class="col-lg-12">
+			<div class="hpanel">
+				<div class="panel-heading hbuilt">
+					<div class="panel-tools">
+						<a class="showhide"><i class="fa fa-chevron-up"></i></a>
+					</div>
+					<?php echo $tab["caption"]; ?>
+				</div>
+				<div class="panel-body">
+					<?php
+					for($i=0; $i<count($tab["items"]); $i++)
+					{
+						$widget = get_widget($tab["items"][$i]["type"], $tab["items"][$i]["name"], $DP_Config->{$tab["items"][$i]["name"]}, json_decode($tab["items"][$i]["options"], true));
+						
+						if($i > 0)
+						{
+							?>
+							<div class="hr-line-dashed col-lg-12"></div>
+							<?php
+						}
+						?>
+						<div class="form-group">
+							<label for="<?php echo $tab["items"][$i]["name"]; ?>" class="col-lg-6 control-label"><?php echo $tab["items"][$i]["caption"]; ?> 
+							<?php
+							if( isset($tab["items"][$i]["hint"]) )
+							{
+								if( $tab["items"][$i]["hint"] != "" )
+								{
+									?>
+									<button class="btn btn-xs btn-info btn-circle" type="button" onclick="show_hint('<?php echo htmlentities($tab["items"][$i]["hint"], ENT_QUOTES, "UTF-8"); ?>');"><i class="fa fa-info"></i></button>
+									<?php
+								}
+							}
+							?>
+							</label>
+							<div class="col-lg-6">
+								<?php echo $widget; ?>
+							</div>
+						</div>
+						<?php
+					}//for()
+					?>
+				</div>
+			</div>
+		</div>
+		
+        <?php
+    }//foreach()
+    ?>
+    </form>
+
+
+<?php
+}//else - если не было перехода после нажатия "Сохранить"
+?>

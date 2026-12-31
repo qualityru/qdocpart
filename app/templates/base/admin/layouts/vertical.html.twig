@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru" {% block html_attribute %}{% endblock %}>
+
+<head>
+    <meta charset="utf-8">
+    {{ include('_partials/csrf_meta.html.twig') }}
+    <title>{{ webPage.getTitleTag|trans }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ webPage.getMetaDescriptionTag|trans }}">
+    <meta name="keywords" content="{{ webPage.getMetaKeywordsTag|trans }}">
+    <meta name="author" content="{{ webPage.getMetaAuthorTag|trans }}">
+
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="/templates/base/admin/images/favicon.ico">
+
+    {% block css %}{% endblock %}
+
+    <!-- Theme Config Js -->
+    <script src="/templates/base/admin/js/config.js"></script>
+
+    <!-- Vendor css -->
+    <link href="/templates/base/admin/css/vendors.min.css" rel="stylesheet" type="text/css">
+
+    <!-- App css -->
+    <link href="/templates/base/admin/css/app.min.css" rel="stylesheet" type="text/css">
+
+    <!-- INTASK css -->
+    <link href="/templates/base/admin/docpart/css/docpart.css" rel="stylesheet" type="text/css">
+
+    <!-- Fontawesome 2026 -->
+    <link href="/templates/assets/fontawesome-pro-plus-7.3.0-web/css/all.css" rel="stylesheet" />
+</head>
+
+<body {% block body_attribute %}{% endblock %}>
+
+    {% block loader %}{% endblock %}
+
+    <div class="wrapper">
+
+        {{ include('base/admin/partials/sidenav.html.twig') }}
+
+        {{ include('base/admin/partials/topbar.html.twig') }}
+
+        <!-- ============================================================== -->
+        <!-- Start Main Content -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+
+            <div class="container-fluid">
+                {{ include('base/admin/partials/admin-banners.html.twig') }}
+                {{ include('base/admin/partials/page-title.html.twig') }}
+                {% block content %}{% endblock %}
+
+            </div>
+            <!-- container -->
+
+            {{ include('base/admin/partials/footer.html.twig') }}
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End of Main Content -->
+        <!-- ============================================================== -->
+
+    </div>
+
+    {{ include('base/admin/partials/customizer.html.twig') }}
+
+    <!-- Vendor js -->
+    <script src="/templates/base/admin/js/vendors.min.js"></script>
+
+    <!-- App js -->
+    <script src="/templates/base/admin/js/app.js"></script>
+
+    <script src="/templates/base/admin/docpart/js/docpart-csrf.js"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>

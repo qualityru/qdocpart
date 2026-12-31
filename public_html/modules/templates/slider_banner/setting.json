@@ -1,0 +1,73 @@
+[
+  {
+    "caption": "Показывать слайдер",
+    "name": "show_slider",
+    "type": "checkbox"
+  },
+	{
+    "caption": "Растянуть на весь экран",
+    "name": "slider_fullscreen",
+    "type": "checkbox"
+  },
+  {
+    "caption": "Количество отображаемых картинок на странице",
+    "name": "slider_count_images",
+    "type": "number"
+  },
+  {
+    "caption": "Количество картинок которые нужно пролистать при клике",
+    "name": "slider_count_images_swipe",
+    "type": "number"
+  },
+  {
+    "caption": "Время через которое листать картинки (мс)",
+    "name": "slider_speed",
+    "type": "number"
+  },
+	{
+    "caption": "Адаптивная высота",
+    "name": "slider_images_autoheight",
+		"type": "checkbox"
+	},
+	{
+    "caption": "Формат пропорций изображения (слайдер)",
+    "name": "slider_images_fit",
+    "type": "select",
+    "options_way": "direct",
+    "options": "[{\"caption\": \"Подстроить под размеры блока\", \"value\": \"contain\"},{\"caption\": \"Растягивать с сохранением пропорций\", \"value\": \"cover\"},{\"caption\": \"Растягивать без сохранения пропорций\", \"value\": \"fill\"}]"
+  },
+  {
+    "caption": "Изображения для слайдера",
+    "name": "slider_images",
+    "type": "slider_images",
+    "hide_label": "1",
+    "is_custom": "1"
+  },
+  {
+    "caption": "Показывать баннеры",
+    "name": "show_banners",
+    "type": "checkbox"
+  },
+  {
+    "caption": "Формат пропорций изображения (баннер)",
+    "name": "banner_images_fit",
+    "type": "select",
+    "options_way": "direct",
+    "options": "[{\"caption\": \"Подстроить под размеры блока\", \"value\": \"contain\"},{\"caption\": \"Растягивать с сохранением пропорций\", \"value\": \"cover\"},{\"caption\": \"Растягивать без сохранения пропорций\", \"value\": \"fill\"}]"
+  },
+  {
+    "caption": "Изображения для баннера",
+    "name": "banner_images",
+    "type": "banner_images",
+    "hide_label": "1",
+    "is_custom": "1"
+  },
+	{
+    "caption": "Шаблоны отображений",
+    "name": "template",
+    "type": "select_template",
+		"options_way": "direct",
+		"hide_label": "1",
+		"options": "[{\"caption\": \"Старый слайдер\", \"value\": \"slider_old\", \"preview\": \"/modules/templates/slider_banner/t_sl_old.png\"},{\"caption\": \"Новый слайдер - 2 баннера\", \"value\": \"slider_1_2\", \"preview\": \"/modules/templates/slider_banner/t_sl_1_2.png\"},{\"caption\": \"Новый слайдер - 1 баннер (справа)\", \"value\": \"slider_1_1\", \"preview\": \"/modules/templates/slider_banner/t_sl_1_1.png\"},{\"caption\": \"Новый слайдер - 1 баннер (слева), 2 баннера (справа)\", \"value\": \"slider_0_1_2\", \"preview\": \"/modules/templates/slider_banner/t_sl_0_1_2.png\"}]"
+  }
+]

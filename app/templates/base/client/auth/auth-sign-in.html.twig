@@ -1,0 +1,71 @@
+{% extends 'base/client/auth/layout.html.twig' %}
+
+{% block auth_heading %}{{ 'client.auth.sign_in.heading'|trans }}{% endblock %}
+{% block auth_lead %}
+  <p class="auth-muted">{{ 'client.auth.sign_in.lead'|trans }}</p>
+{% endblock %}
+
+{% block auth_body %}
+  <fieldset{% if not client_auth_active|default(false) %} disabled{% endif %}>
+    <form action="{{ path('page_client_login') }}" method="post">
+      {{ csrf_field('authenticate', '_csrf_token') }}
+
+      <div class="mb-3">
+        <label for="_username" class="form-label">
+          {{ 'client.auth.field.contact'|trans }} <span class="text-danger">*</span>
+        </label>
+        <input
+          type="text"
+          class="form-control"
+          id="_username"
+          name="_username"
+          value="{{ last_username|default('') }}"
+          placeholder="{{ 'client.auth.field.contact_placeholder'|trans }}"
+          autocomplete="username"
+          required
+        />
+        <small class="auth-muted">{{ 'client.auth.field.contact_hint'|trans }}</small>
+      </div>
+
+      <div class="mb-3">
+        <label for="_password" class="form-label">
+          {{ 'client.auth.field.password'|trans }} <span class="text-danger">*</span>
+        </label>
+        <input
+          type="password"
+          class="form-control"
+          id="_password"
+          name="_password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label style="display:flex;align-items:center;gap:.5rem;font-size:.875rem;">
+          <input type="checkbox" name="_remember_me" value="on" />
+          {{ 'client.auth.sign_in.remember_me'|trans }}
+        </label>
+      </div>
+
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary">{{ 'client.auth.sign_in.submit'|trans }}</button>
+        <a href="{{ path('page_client_forgot_password') }}" class="auth-muted" style="text-align:center;margin-top:.5rem;">
+          {{ 'client.auth.sign_in.forgot_password'|trans }}
+        </a>
+      </div>
+    </form>
+  </fieldset>
+
+  {% if error %}
+    <div class="alert alert-danger" role="alert" style="margin-top:1rem;">
+      {{ error.messageKey|trans(error.messageData, 'security') }}
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block auth_scripts %}
+  <script src="https://unpkg.com/imask"></script>
+  <script src="/templates/base/admin/docpart/js/phone_mask.js"></script>
+{% endblock %}

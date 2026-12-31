@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\User\Entity\User" table="users" repository-class="App\Infrastructure\User\ORM\Repository\UserRepository">
+        
+        <indexes>
+            <index name="user_id" columns="user_id"/>
+            <index name="x_email" columns="email"/>
+            <index name="x_phone" columns="phone"/>
+            <index name="x__email" columns="email"/>
+            <index name="x__phone" columns="phone"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint columns="user_id" name="user_id" />
+            <unique-constraint columns="email" name="x_email" />
+            <unique-constraint columns="phone" name="x_phone" />
+        </unique-constraints>
+
+
+        <!-- Primary Key -->
+        <id name="id" column="user_id" type="integer" column-definition="NOT NULL">
+            <generator strategy="AUTO"/>
+            <options>
+                <option name="comment">Идентификатор пользователя</option>
+            </options>
+        </id>
+
+        <!-- Registration variant / type -->
+        <field name="type" column="reg_variant" type="integer" nullable="true">
+            <options>
+                <option name="comment">Регистрационный вариант</option>
+            </options>
+        </field>
+
+        <!-- Email -->
+        <field name="email" column="email" type="email" length="255" nullable="true">
+            <options>
+                <option name="comment">E-mail - основное поле регистрации</option>
+            </options>
+        </field>
+        <field name="emailConfirmed" column="email_confirmed" type="boolean" nullable="true">
+            <options>
+                <option name="comment">E-mail подтвержден</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="emailNew" column="email_new" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Новый email (хранится здесь до подтверждения)</option>
+            </options>
+        </field>
+        <field name="emailCode" column="email_code" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Код потдверждения нового email</option>
+            </options>
+        </field>
+        <field name="emailCodeExpired" column="email_code_expired" type="integer" nullable="true">
+            <options>
+                <option name="comment">Когда истекает время действия кода подтверждения email</option>
+            </options>
+        </field>
+        <field name="emailCodeAttempts" column="email_code_attempts" type="integer" nullable="true">
+            <options>
+                <option name="comment">Количество исчерпанных попыток подтверждения E-mail</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="emailCodeSendLockExpired" column="email_code_send_lock_expired" type="integer" nullable="true">
+            <options>
+                <option name="comment">Время, до которого действует блокировка отправки кодов</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <!-- Phone -->
+        <field name="phone" column="phone" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Телефон - основное поле регистрации</option>
+            </options>
+        </field>
+        <field name="phoneConfirmed" column="phone_confirmed" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Телефон подтвержден</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="phoneNew" column="phone_new" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Новый телефон (хранится здесь до подтверждения)</option>
+            </options>
+        </field>
+        <field name="phoneCode" column="phone_code" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Код подтверждения нового телефона</option>
+            </options>
+        </field>
+        <field name="phoneCodeExpired" column="phone_code_expired" type="integer" nullable="true">
+            <options>
+                <option name="comment">Время истечения кода подтверждения телефона</option>
+            </options>
+        </field>
+        <field name="phoneCodeAttempts" column="phone_code_attempts" type="integer" nullable="true">
+            <options>
+                <option name="comment">Количество исчерпанных попыток подтверждения Телефона</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="phoneCodeSendLockExpired" column="phone_code_send_lock_expired" type="integer" nullable="true">
+            <options>
+                <option name="comment">Время, до которого действует блокировка отправки кодов</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <!-- Password -->
+        <field name="password" column="password" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">Пароль пользователя</option>
+            </options>
+        </field>
+
+        <!-- User flags -->
+        <field name="unlocked" column="unlocked" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг Разблокирован</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="timeRegistered" column="time_registered" type="integer" nullable="false">
+            <options>
+                <option name="comment">Unix timestamp (UTC): время регистрации</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="timeLastVisit" column="time_last_visit" type="integer" nullable="false">
+            <options>
+                <option name="comment">Unix timestamp (UTC): время последнего визита</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="adminCreated" column="admin_created" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Создан администратором</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="forgotPasswordTime" column="forgot_password_time" type="integer" nullable="true">
+            <options>
+                <option name="comment">Время запроса на восстановление пароля</option>
+            </options>
+        </field>
+        <field name="forgotPasswordCode" column="forgot_password_code" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">Код защиты при восстановлении пароля</option>
+            </options>
+        </field>
+        <field name="ipAddress" column="ip_address" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">IP адрес пользователя при регистрации</option>
+            </options>
+        </field>
+        <field name="comment" column="comment" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">Комментарий о пользователе</option>
+            </options>
+        </field>
+
+    </entity>
+</doctrine-mapping>

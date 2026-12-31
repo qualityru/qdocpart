@@ -1,0 +1,372 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    # Точка входа в маршруты панели управления
+    docpart_admin_dir:  '%env(DOCPART_ADMIN_DIR)%'
+    # Точка входа в маршруты панели управления по умолчанию
+    env(DOCPART_ADMIN_DIR): backend
+    # Активная тема шаблонов сайта
+    docpart_active_template: '%env(DOCPART_ACTIVE_TEMPLATE)%'
+    env(DOCPART_ACTIVE_TEMPLATE): base
+    # Хост сервера для получения уведомлений в админку
+    env(DOCPART_INTASK_SERVER): 'https://intask.pro/'
+    # Timezone сайта: календарный месяц rate limit API-ключей
+    docpart.site.timezone: '%env(DOCPART_SITE_TIMEZONE)%'
+    env(DOCPART_SITE_TIMEZONE): 'Europe/Moscow'
+    # URL клиентского сайта (только ENV, без UI в config_items)
+    docpart.domain_path: '%env(DOCPART_DOMAIN_PATH)%'
+    env(DOCPART_DOMAIN_PATH): 'http://localhost/'
+    env(DOCPART_SITE_NAME): 'Платформа Docpart'
+    # Client auth (задел): 0 = legacy активен, UI Symfony только как заготовка
+    docpart.client_auth.symfony_enabled: '%env(bool:DOCPART_CLIENT_AUTH_SYMFONY_ENABLED)%'
+    env(DOCPART_CLIENT_AUTH_SYMFONY_ENABLED): '0'
+    docpart.client_auth.legacy_login_path: '%env(DOCPART_CLIENT_AUTH_LEGACY_LOGIN_PATH)%'
+    env(DOCPART_CLIENT_AUTH_LEGACY_LOGIN_PATH): '/users/regform'
+    docpart.client_auth.legacy_forgot_password_path: '%env(DOCPART_CLIENT_AUTH_LEGACY_FORGOT_PASSWORD_PATH)%'
+    env(DOCPART_CLIENT_AUTH_LEGACY_FORGOT_PASSWORD_PATH): '/users/forgot_password'
+    # Policy 2FA по зонам: 0 OFF, 1 reserved, 2 default on, 3 mandatory (см. doc/2FA.md)
+    docpart.2fa.admin_level: '%env(int:DOCPART_2FA_ADMIN)%'
+    env(DOCPART_2FA_ADMIN): '0'
+    docpart.2fa.client_level: '%env(int:DOCPART_2FA_CLIENT)%'
+    env(DOCPART_2FA_CLIENT): '0'
+    # Соль паролей legacy (md5(password + salt))
+    env(DOCPART_SECRET_SUCCESSION): ''
+    # API: rate limit по умолчанию (если соответствующая колонка api_keys IS NULL)
+    docpart.api.rate_limit.default_per_minute: 120
+    docpart.api.rate_limit.default_per_hour: 5000
+    docpart.api.rate_limit.default_per_day: 50000
+    docpart.api.rate_limit.default_per_month: 1000000
+    # Cookie явного выбора языка (browser/AJAX); session _locale — приоритетнее
+    docpart.locale.cookie_name: docpart_locale
+
+imports:
+    #Категории системных маршрутов (route_categories.yaml) для UI прав доступа
+    - { resource: route_categories.yaml }
+
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+    
+    # Хешер паролей legacy: соль из DOCPART_SECRET_SUCCESSION
+    App\Infrastructure\User\Security\LegacyPasswordHasher:
+        arguments:
+            $secretSuccession: '%env(DOCPART_SECRET_SUCCESSION)%'
+    # SMTP-настройки оповещений (DOCPART_MAIL_*): DSN Mailer и проверка готовности
+    App\Infrastructure\Notification\Mail\DocpartMailSmtpSettings:
+        arguments:
+            $fromName: '%env(DOCPART_MAIL_FROM_NAME)%'
+            $fromEmail: '%env(DOCPART_MAIL_FROM_EMAIL)%'
+            $smtpMode: '%env(DOCPART_MAIL_SMTP_MODE)%'
+            $smtpEncryption: '%env(DOCPART_MAIL_SMTP_ENCRYPTION)%'
+            $smtpHost: '%env(DOCPART_MAIL_SMTP_HOST)%'
+            $smtpPort: '%env(DOCPART_MAIL_SMTP_PORT)%'
+            $smtpUsername: '%env(DOCPART_MAIL_SMTP_USERNAME)%'
+            $smtpPassword: '%env(DOCPART_MAIL_SMTP_PASSWORD)%'
+    # Env docpart_mailer_dsn → framework.mailer.dsn
+    App\Infrastructure\Notification\Mail\DocpartMailerDsnEnvVarProcessor:
+        tags: ['container.env_var_processor']
+    # Статус SMTP-настроек оповещений (DOCPART_MAIL_*)
+    App\Infrastructure\Config\EnvMailNotificationSmtpStatus: ~
+    App\Application\Config\MailNotificationSmtpStatusInterface:
+        alias: App\Infrastructure\Config\EnvMailNotificationSmtpStatus
+    # Smoke-тест Symfony Mailer (DOCPART_MAIL_*)
+    App\Infrastructure\Notification\Console\SendTestMailCommand: ~
+    # Модуль уведомлений: шаблоны из notifications_settings (ORM)
+    App\Domain\Notification\Repository\NotificationSettingRepositoryInterface:
+        alias: App\Infrastructure\Notification\ORM\Repository\NotificationSettingRepository
+    App\Infrastructure\Notification\ORM\Repository\NotificationSettingRepository: ~
+    # Модуль уведомлений: SMS-операторы из sms_api (ORM)
+    App\Domain\Notification\Repository\SmsApiRepositoryInterface:
+        alias: App\Infrastructure\Notification\ORM\Repository\SmsApiRepository
+    App\Infrastructure\Notification\ORM\Repository\SmsApiRepository: ~
+    # Модуль уведомлений: профили почты и SMS
+    App\Domain\Notification\Repository\NotificationProfileProviderInterface:
+        alias: App\Infrastructure\Notification\NotificationProfileProvider
+    App\Infrastructure\Notification\NotificationProfileProvider: ~
+    # Модуль уведомлений: SMS docpart_sms_emulator (эмуляция через e-mail)
+    App\Infrastructure\Notification\Sms\DocpartSmsEmulatorOperator:
+        tags: ['app.sms_operator']
+    # Модуль уведомлений: реестр SMS-операторов по sms_api.handler
+    App\Infrastructure\Notification\Sms\SmsOperatorRegistry:
+        arguments:
+            $operators: !tagged_iterator app.sms_operator
+    # Модуль уведомлений: доставка email/sms
+    App\Application\Notification\NotificationDeliveryGatewayInterface:
+        alias: App\Infrastructure\Notification\NotificationDeliveryGateway
+    App\Infrastructure\Notification\NotificationDeliveryGateway:
+        arguments:
+            $domainPath: '%docpart.domain_path%'
+    # Модуль уведомлений: use case
+    App\Application\Notification\SendNotificationHandler: ~
+    # Модуль Auth: HTML-ссылка восстановления пароля в письме
+    App\Application\Auth\PasswordResetLinkFactoryInterface:
+        alias: App\Infrastructure\Auth\PasswordResetLinkFactory
+    App\Infrastructure\Auth\PasswordResetLinkFactory:
+        arguments:
+            $domainPath: '%docpart.domain_path%'
+    # Модуль Auth: legacy-хеш пароля при сбросе
+    App\Application\Auth\AuthPasswordHasherInterface:
+        alias: App\Infrastructure\Auth\LegacyAuthPasswordHasher
+    App\Infrastructure\Auth\LegacyAuthPasswordHasher: ~
+    # Модуль Auth: запрос сброса пароля (site_name для переменной уведомления)
+    App\Application\Auth\RequestPasswordResetHandler:
+        arguments:
+            $siteName: '%env(DOCPART_SITE_NAME)%'
+    # Модуль Auth: установка нового пароля после сброса
+    App\Application\Auth\CompletePasswordResetHandler:
+        arguments:
+            $minPasswordLength: '%env(int:DOCPART_MIN_PASSWORD_LEN)%'
+    # Модуль Auth 2FA: Symfony session state
+    App\Application\Auth\TwoFactor\TwoFactorSessionStateInterface:
+        alias: App\Infrastructure\Auth\TwoFactor\TwoFactorSessionState
+    App\Infrastructure\Auth\TwoFactor\TwoFactorSessionState: ~
+    # Модуль Auth 2FA: policy ENV по зонам
+    App\Application\Auth\TwoFactor\TwoFactorZoneConfig:
+        arguments:
+            $adminLevel: '%docpart.2fa.admin_level%'
+            $clientLevel: '%docpart.2fa.client_level%'
+    # Модуль Auth 2FA: отправка OTP через Notification
+    App\Infrastructure\Auth\TwoFactor\TwoFactorNotificationSender:
+        arguments:
+            $siteName: '%env(DOCPART_SITE_NAME)%'
+    # Модуль Auth 2FA: реестр методов (email_code, sms_code)
+    App\Application\Auth\TwoFactor\TwoFactorMethodRegistry:
+        arguments:
+            $methods: !tagged_iterator app.two_factor_method
+    App\Infrastructure\Auth\TwoFactor\EmailCodeTwoFactorMethod:
+        tags: ['app.two_factor_method']
+    App\Infrastructure\Auth\TwoFactor\SmsCodeTwoFactorMethod:
+        tags: ['app.two_factor_method']
+    # Модуль Auth 2FA: redirect pending → /two-factor
+    App\Infrastructure\Auth\Http\TwoFactorPendingRedirectSubscriber: ~
+    # Модуль Auth 2FA: совместимость session до cutover
+    App\Infrastructure\Auth\Http\TwoFactorLegacySessionCompatSubscriber: ~
+    # User provider: area-aware ROLE_2FA_PENDING
+    App\Infrastructure\User\Security\UserSecurityAdapterProvider: ~
+    # Модуль Auth: guest-only маршруты (_auth_guest_only) → redirect при уже залогиненном в зоне
+    App\Infrastructure\Auth\Http\AuthGuestRouteSubscriber: ~
+    # Модуль Auth: feature flag Symfony client auth (задел, см. doc/AUTH_MODULE.md)
+    App\Application\Auth\ClientAuthFeature:
+        arguments:
+            $symfonyEnabled: '%docpart.client_auth.symfony_enabled%'
+    # Модуль Auth: guest auth клиентской зоны (контроллер + legacy URL для режима задела)
+    App\Infrastructure\WebApp\Page\Http\Controller\ClientAuthController:
+        arguments:
+            $legacyLoginPath: '%docpart.client_auth.legacy_login_path%'
+            $legacyForgotPasswordPath: '%docpart.client_auth.legacy_forgot_password_path%'
+    # Асинхронная очередь (Messenger)
+    App\Application\Notification\NotificationAsyncDispatcherInterface:
+        alias: App\Infrastructure\Notification\NotificationMessengerBridge
+    App\Infrastructure\Notification\NotificationMessengerBridge: ~
+    App\Infrastructure\Notification\SendNotificationMessageHandler: ~
+    # CLI: отправка уведомления
+    App\Infrastructure\Notification\Console\SendNotificationConsoleCommand: ~
+    # Модуль Auth 2FA: обновление Token после смены 2FA-состояния (без повторного LoginSuccessEvent)
+    App\Infrastructure\User\Security\AuthenticatedUserTokenRefresher: ~
+    # Модуль Auth 2FA: deep link до завершения второго шага
+    App\Infrastructure\Auth\TwoFactor\PostAuthRedirectPathCapturer: ~
+    # Подписчик на событие успешной аутентификации в Symfony (нужно для экпорта необходимых данных, которые будут использоваться в legacy-Docpart)
+    App\Infrastructure\User\Security\LoginSuccessSubscriber:
+        tags:
+            - { name: kernel.event_subscriber }
+    # Подписчик на событие http lifecycle (для обновления времени последнего захода пользователя)
+    App\Infrastructure\User\Http\RequestSubscriber:
+        tags:
+            - { name: kernel.event_subscriber }
+    # Резолвер для WebPage - используется, чтобы передавать готовый объект WebPage напрямую к контроллеры страничных маршрутов
+    App\Infrastructure\WebApp\Page\Http\ValueResolver\WebPageValueResolver:
+        tags: ['controller.argument_value_resolver']
+    # Резолвер EndpointResult для AJAX/API endpoint pipeline
+    App\Infrastructure\WebApp\Endpoint\Http\ValueResolver\EndpointResultValueResolver:
+        tags: ['controller.argument_value_resolver']
+    # Регистр handler'ов endpoint (Infrastructure)
+    App\Infrastructure\WebApp\Endpoint\Handler\EndpointHandlerRegistry:
+        arguments:
+            $endpointHandlers: !tagged_locator
+                tag: 'app.endpoint_handler'
+                index_by: class
+    # Интерфейс Application для регистра handler'ов endpoint
+    App\Application\WebApp\Endpoint\Handler\EndpointHandlerRegistryInterface:
+        alias: App\Infrastructure\WebApp\Endpoint\Handler\EndpointHandlerRegistry
+    # Оркестратор endpoint pipeline: access → handler → EndpointResult
+    App\Application\WebApp\Endpoint\Service\EndpointResultService:
+        arguments:
+            $handlerRegistry: '@App\Application\WebApp\Endpoint\Handler\EndpointHandlerRegistryInterface'
+    # Entry point Security: endpoint → JSON 401, HTML → redirect на login
+    App\Infrastructure\WebApp\Endpoint\Http\Security\EndpointAuthenticationEntryPoint: ~
+    # Access denied Security: endpoint → JSON 403
+    App\Infrastructure\WebApp\Endpoint\Http\Security\EndpointAccessDeniedHandler:
+        tags:
+            - { name: security.access_denied_handler }
+    # Locale endpoint-запросов: AJAX — session/cookie/URL/Accept-Language; API — Accept-Language
+    App\Infrastructure\WebApp\Endpoint\Http\EndpointRequestLocaleSubscriber:
+        arguments:
+            $defaultLocale: '%kernel.default_locale%'
+            $localeCookieName: '%docpart.locale.cookie_name%'
+    # CSRF для mutating HTML POST-форм (raw Twig: _token / submit). API, AJAX, login/logout — исключены
+    App\Infrastructure\WebApp\Security\Http\HtmlFormCsrfSubscriber: ~
+    # Twig-функция csrf_field() — hidden input CSRF без {% import %} в каждом шаблоне
+    App\Infrastructure\Twig\CsrfFieldTwigExtension: ~
+    # CSRF для mutating AJAX (_route_type: ajax): X-CSRF-Token / _token → 403 JSON
+    App\Infrastructure\WebApp\Security\Http\EndpointCsrfSubscriber: ~
+    # Консоль: генерация demo/test API-ключа (plain key — один раз в stdout)
+    App\Infrastructure\User\Console\GenerateApiKeyCommand: ~
+    # Порт Application: учёт запросов и проверка лимитов API-ключа
+    App\Application\WebApp\Api\RateLimit\ApiKeyRateLimitGateInterface:
+        alias: App\Infrastructure\WebApp\Api\RateLimit\CacheApiKeyRateLimitGate
+    # Rate limit API-ключей: счётчики в cache pool, месяц — календарный (timezone сайта)
+    App\Infrastructure\WebApp\Api\RateLimit\CacheApiKeyRateLimitGate:
+        arguments:
+            $apiRateLimitCache: '@docpart.api_rate_limit.cache'
+            $siteTimezone: '%docpart.site.timezone%'
+    # Subscriber: 429 JSON для аутентифицированных /api/* при превышении лимита
+    App\Infrastructure\WebApp\Api\Http\ApiRateLimitSubscriber:
+        arguments:
+            $defaultLimitPerMinute: '%docpart.api.rate_limit.default_per_minute%'
+            $defaultLimitPerHour: '%docpart.api.rate_limit.default_per_hour%'
+            $defaultLimitPerDay: '%docpart.api.rate_limit.default_per_day%'
+            $defaultLimitPerMonth: '%docpart.api.rate_limit.default_per_month%'
+    #Регистр для поиска билдеров WebPage уровня Infrastructure
+    App\Infrastructure\WebApp\Page\Builder\WebPageBuilderRegistry:
+        arguments:
+            $webPageBuilders: !tagged_locator
+                tag: 'app.web_page_builder'
+                index_by: class
+    #Интерфейс уровня Application для регистров билдеров WebPage (Закомментил, т.к. пока только одна реализация и работает через autowire)
+    #App\Application\WebApp\Page\Builder\WebPageBuilderRegistryInterface:
+    #    alias: App\Infrastructure\WebApp\Page\Builder\WebPageBuilderRegistry
+    #Сервис для построения WebPage уровня Application
+    App\Application\WebApp\Page\Service\WebPageService:
+        arguments:
+            $webPageBuilders: '@App\Application\WebApp\Page\Builder\WebPageBuilderRegistryInterface'
+    App\Application\WebApp\Page\Http\WebPageAreaResolverInterface:
+        alias: App\Application\WebApp\Page\Http\WebPageAreaResolver
+    #Резолвер зоны страницы (админка или клиентская часть) по URL-пути. Используется в WebPageContextBuilderResolver, ErrorWebPageBuilder и ErrorPageController. Требует явной настройки, т.к. $docpartAdminDir — параметр приложения, а не сервис
+    App\Application\WebApp\Page\Http\WebPageAreaResolver:
+        arguments:
+            $docpartAdminDir: '%docpart_admin_dir%'
+    #Билдер WebPage для страниц ошибок (403, 404, 500). Собирает объект WebPage без lookup и access check; путь к twig-шаблону — через TemplatePathResolver. $docpartAdminDir нужен для ссылки «На главную» в админке
+    App\Application\WebApp\Page\Error\ErrorWebPageBuilder:
+        arguments:
+            $docpartAdminDir: '%docpart_admin_dir%'
+    #Имя активного набора шаблонов (base, customer и т.д.). Требует явной настройки, т.к. $activeTemplate — параметр приложения
+    App\Application\WebApp\Page\Template\ActiveTemplateResolver:
+        arguments:
+            $activeTemplate: '%docpart_active_template%'
+    
+    _instanceof:
+        #Тегируем классы билдеров для веб-страниц через общий интерфейс WebPageBuilderInterface
+        App\Application\WebApp\Page\Builder\WebPageBuilderInterface:
+            tags: ['app.web_page_builder']
+        #Тегируем классы Lookup веб-страниц через общий интерфейс WebPageLookupInterface
+        App\Application\WebApp\Page\Lookup\WebPageLookupInterface:
+            tags: ['app.web_page_lookup']
+        #Тегируем билдеры хлебных крошек через общий интерфейс BreadcrumbsBuilderInterface
+        App\Application\WebApp\Page\Breadcrumbs\BreadcrumbsBuilderInterface:
+            tags: ['app.breadcrumbs_builder']
+        #Тегируем источники меню через общий интерфейс MenuSourceInterface (единый провайдер выбирает нужный по коду)
+        App\Application\WebApp\Menu\Source\MenuSourceInterface:
+            tags: ['app.menu_source']
+        #Тегируем интерфейс резолвера состояния кнопок в топбаре аминки
+        App\Application\WebApp\Topbar\State\TopbarItemStateResolverInterface:
+            tags: ['app.topbar_state_resolver']
+        #Тегируем handler'ы endpoint (AJAX/API) через общий интерфейс EndpointHandlerInterface
+        App\Application\WebApp\Endpoint\Handler\EndpointHandlerInterface:
+            tags: ['app.endpoint_handler']
+
+    # Lookup - механизм для поиска страниц. Указывается в каждом маршруте. Принцип работы похож на билдеры выше
+    #Регистр для поиска Lookup WebPage уровня Infrastructure
+    App\Infrastructure\WebApp\Page\Lookup\WebPageLookupRegistry:
+        arguments:
+            $webPageLookups: !tagged_locator
+                tag: 'app.web_page_lookup'
+                index_by: class
+    #Регистр билдеров хлебных крошек (выбор по _breadcrumbs_builder / дефолту по типу страницы)
+    App\Infrastructure\WebApp\Page\Breadcrumbs\BreadcrumbsBuilderRegistry:
+        arguments:
+            $breadcrumbsBuilders: !tagged_locator
+                tag: 'app.breadcrumbs_builder'
+                index_by: class
+    #Единый провайдер меню: получает все источники меню, выбирает нужный по коду, фильтрует по доступу
+    App\Application\WebApp\Menu\MenuProvider:
+        arguments:
+            $menuSources: !tagged_iterator 'app.menu_source'
+    #Резолвер для ссылки в кнопке топбара админки
+    App\Application\WebApp\Topbar\TopbarLinkResolver:
+        arguments:
+            $docpartAdminDir: '%docpart_admin_dir%'
+    #Порт Application: URL клиентского сайта (DOCPART_DOMAIN_PATH) для ссылок топбара
+    App\Infrastructure\WebApp\Topbar\Link\EnvTopbarDomainPathProvider:
+        arguments:
+            $domainPath: '%docpart.domain_path%'
+    App\Application\WebApp\Topbar\TopbarDomainPathProviderInterface:
+        alias: App\Infrastructure\WebApp\Topbar\Link\EnvTopbarDomainPathProvider
+    #Порт Application: генерация URL маршрута Symfony по имени для ссылок топбара
+    App\Application\WebApp\Topbar\TopbarRouteUrlGeneratorInterface:
+        alias: App\Infrastructure\WebApp\Topbar\Link\SymfonyTopbarRouteUrlGenerator
+    #Порт Application: кеш снапшота топбара (обёртка над Symfony Cache)
+    App\Application\WebApp\Topbar\Cache\TopbarSnapshotCacheInterface:
+        alias: App\Infrastructure\WebApp\Topbar\Cache\SymfonyTopbarSnapshotCache
+    #Порт Application: перевод UI-строк и locale (обёртка над Symfony Translator)
+    App\Application\Shared\UiTranslatorInterface:
+        alias: App\Infrastructure\Shared\SymfonyUiTranslator
+    #Интерфейс провайдера снапшота топбара админки (снапшот - перечень кнопок и состояний для кнопок)
+    App\Application\WebApp\Topbar\TopbarSnapshotProviderInterface:
+        alias: App\Application\WebApp\Topbar\TopbarSnapshotProvider
+    #Рерозиторий для кнокпи топбара админки
+    App\Domain\WebApp\Topbar\Repository\TopbarItemRepositoryInterface:
+        alias: App\Infrastructure\WebApp\Topbar\ORM\Repository\TopbarItemRepository
+    #Репозиторий API-ключей пользователей (stateless API)
+    App\Domain\User\Repository\ApiKeyRepositoryInterface:
+        alias: App\Infrastructure\User\ORM\Repository\ApiKeyRepository
+    #Репозиторий для запросов счетчиков кнопок топбара админки
+    App\Application\WebApp\Topbar\Query\TopbarCounterQueryInterface:
+        alias: App\Infrastructure\WebApp\Topbar\Query\TopbarCounterQuery
+    #Провайдер снапшота топбара админки
+    App\Application\WebApp\Topbar\TopbarSnapshotProvider:
+        arguments:
+            $stateResolvers: !tagged_iterator 'app.topbar_state_resolver'
+    #Баннеры админки (Intask promo / messages)
+    App\Infrastructure\WebApp\AdminBanner\AdminBannerService:
+        arguments:
+            $intaskServer: '%admin_banners.intask_server%'
+            $items: '%admin_banners.items%'
+    #Порт Application: snapshot баннеров админки для endpoint pipeline
+    App\Application\WebApp\AdminBanner\AdminBannerSnapshotProviderInterface:
+        alias: App\Infrastructure\WebApp\AdminBanner\AdminBannerService
+    #Порт Application: подписи категорий системных маршрутов для страницы прав доступа
+    App\Application\WebApp\Page\Routing\RouteCategoryProviderInterface:
+        alias: App\Infrastructure\WebApp\Page\Routing\RouteCategoryProvider
+    #Провайдер категорий маршрутов из route_categories.yaml
+    App\Infrastructure\WebApp\Page\Routing\RouteCategoryProvider:
+        arguments:
+            $routeCategories: '%route_categories%'
+    #Порт Application: каталог системных маршрутов (_system: true) для страницы прав доступа
+    App\Application\WebApp\Page\Routing\SystemRouteCatalogInterface:
+        alias: App\Infrastructure\WebApp\Page\Routing\SystemRouteCatalog
+    #Порт Application: запись ENV-параметров в .env.local
+    App\Application\Config\EnvFileWriterInterface:
+        alias: App\Infrastructure\Config\EnvFileWriter
+    #Писатель ENV-параметров: единая точка записи параметров, которые хранятся в одном месте и читаются и Symfony, и легаси-конфигом (config.php).
+    #Пишем только в .env.local: .env приезжает с обновлением платформы и затер бы значения клиента. Блокировка - в var/ (рантайм-каталог)
+    App\Infrastructure\Config\EnvFileWriter:
+        arguments:
+            $envFilePath: '%kernel.project_dir%/.env.local'
+            $lockFilePath: '%kernel.project_dir%/var/env_file_writer.lock'

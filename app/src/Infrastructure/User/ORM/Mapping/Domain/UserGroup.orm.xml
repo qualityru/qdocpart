@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\User\Entity\UserGroup" table="`groups`" repository-class="App\Infrastructure\User\ORM\Repository\UserGroupRepository">
+        
+        <indexes>
+            <index name="x__parent" columns="parent"/>
+            <index name="x__for_guests" columns="for_guests"/>
+            <index name="x__for_registrated" columns="for_registrated"/>
+            <index name="x__for_backend" columns="for_backend"/>
+            <index name="x__level_order" columns="level,order"/>
+        </indexes>
+
+
+        <!-- Primary Key -->
+        <id name="id" column="id" type="integer">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <!-- Name -->
+        <field name="name" column="value" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">Название группы - имя поля совпадает с полем дерева webix</option>
+            </options>
+        </field>
+
+        <!-- Tree fields -->
+        <field name="count" column="count" type="integer" nullable="true">
+            <options>
+                <option name="comment">Поле count дерева webix - количество вложенных групп</option>
+            </options>
+        </field>
+
+        <field name="level" column="level" type="integer" nullable="true">
+            <options>
+                <option name="comment">Поле level дерева webix - уровень вложенности данной группы</option>
+            </options>
+        </field>
+
+        <field name="parentId" column="parent" type="integer" nullable="true">
+            <options>
+                <option name="comment">ID группы - родителя</option>
+            </options>
+        </field>
+
+        <!-- Flags -->
+        <field name="unblocked" column="unblocked" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - разблокирована</option>
+            </options>
+        </field>
+
+        <field name="forGuests" column="for_guests" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Группа для гостей</option>
+            </options>
+        </field>
+
+        <field name="forRegistrated" column="for_registrated" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Группа для зарегистрированных</option>
+            </options>
+        </field>
+
+        <field name="forBackend" column="for_backend" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - группа администраторов бэкэнда</option>
+            </options>
+        </field>
+
+        <field name="forPercentage" column="for_percentage" type="boolean" nullable="true">
+            <options>
+                <option name="default">0</option>
+                <option name="comment">Тех. инфо в проценке</option>
+            </options>
+        </field>
+
+        <!-- Other -->
+        <field name="description" column="description" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">Описание</option>
+            </options>
+        </field>
+
+        <field name="order" column="order" type="integer" nullable="true">
+            <options>
+                <option name="comment">Порядок отображения</option>
+            </options>
+        </field>
+
+    </entity>
+</doctrine-mapping>

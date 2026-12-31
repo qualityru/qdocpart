@@ -1,0 +1,27 @@
+[
+  {
+    "caption": "Показывать панель",
+    "name": "show_panel",
+    "type": "checkbox"
+  },
+	{
+    "caption": "Показывать только для мобильных",
+    "name": "show_on_mobile",
+    "type": "checkbox"
+  },
+  {
+    "caption": "Изображения для слайдера",
+    "name": "panel_icons",
+    "type": "select_icons",
+    "hide_label": "1",
+    "is_custom": "1"
+  },
+	{
+    "caption": "Шаблоны отображений",
+    "name": "template",
+    "type": "select_template",
+		"options_way": "direct",
+		"hide_label": "1",
+		"options": "[{\"caption\": \"Старый вариант\", \"value\": \"panel_old\", \"preview\": \"/modules/templates/slider_banner/t_sl_old.png\"},{\"caption\": \"Новый вариант\", \"value\": \"panel_new_25\", \"preview\": \"/modules/templates/slider_banner/t_sl_1_2.png\"}]"
+  }
+]

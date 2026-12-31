@@ -1,0 +1,31 @@
+# Docpart: AJAX-маршруты клиентской зоны (/ajax/*)
+
+# Пилот: локализованное hello world (тот же handler, что и api_v1_hello — демо AJAX-пайплайна). Обработчик один и тот же для API и AJAX - для демонстрации того, как общую внутреннюю часть можно задействовать из разных внешних интерфейсов.
+ajax_client_hello:
+    path:       /ajax/hello
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    trailing_slash_on_root: false
+    methods:    GET
+    defaults:
+        _route_type:    ajax
+        _access_routes:
+            - '*'
+        _handler:       App\Application\WebApp\Api\Handler\HelloWorldEndpointHandler
+        _format:        json
+
+# Неизвестный AJAX-endpoint клиентской зоны → 404 JSON (после всех конкретных маршрутов)
+ajax_client_not_found:
+    path:       /ajax/{path}
+    controller: App\Infrastructure\WebApp\Endpoint\Http\Controller\EndpointController
+    requirements:
+        path: '.+'
+    trailing_slash_on_root: false
+    methods:    GET|POST|PUT|PATCH|DELETE
+    defaults:
+        _route_type:    ajax
+        _access_routes:
+            - '*'
+        _handler:       App\Application\WebApp\Ajax\Handler\AjaxNotFoundEndpointHandler
+        _format:        json
+
+# ВНИМАНИЕ! НИЖЕ ajax_client_not_found в этом файле ничего быть не должно

@@ -1,0 +1,127 @@
+.tb-modern2 .tb-footer {
+    background: var(--tb-blue);
+    color: var(--tb-blue-ink);
+    border: 0;
+    padding: 0;
+    margin: 0;
+    clear: both;
+    --footer-line: color-mix(in srgb, currentColor 20%, transparent);
+}
+.tb-modern2 .tb-footer .tb-footer-main {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr);
+    gap: 42px;
+    padding: 44px 0 34px;
+    align-items: start;
+}
+.tb-footer-menu { grid-column: 1/-1; }
+.tb-footer-menu:not(:has(a)) { display: none; }
+.tb-footer .tb-footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+.tb-footer .tb-footer-logo {
+    display: inline-flex;
+    border-radius: 12px;
+    background: white;
+    padding: 8px 16px;
+    margin-bottom: 6px;
+}
+.tb-footer-logo img { width: 140px; height: 45px; object-fit: contain; }
+.tb-footer .tb-footer-contact p, .tb-footer .tb-footer-hours {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+}
+.tb-footer .tb-footer-contact p { display: flex; align-items: baseline; gap: 10px; }
+.tb-footer .tb-footer-contact p .fa { width: 15px; flex-shrink: 0; color: inherit; }
+.tb-footer .tb-footer-contact a[href^="tel:"] { font-size: 18px; font-weight: 650; }
+.tb-footer .tb-footer-hours strong { margin: 0 0 2px; }
+.tb-footer .tb-footer-request {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 6px 0 0;
+    padding: 12px 18px;
+    border-radius: 11px;
+}
+.tb-footer-request .fa { font-size: 18px; transition: transform .2s; }
+.tb-footer-request:hover .fa { transform: translateX(3px); }
+.tb-footer .tb-footer-shortcuts {
+    gap: 24px;
+    padding: 0;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+}
+.tb-footer .tb-footer-shortcuts > div { gap: 10px; }
+.tb-footer .tb-footer-shortcuts strong, .tb-footer .tb-footer-menu .module_caption {
+    color: inherit;
+    font-size: 16px;
+    font-weight: 650;
+    margin-bottom: 8px;
+    border-color: var(--footer-line);
+}
+.tb-footer .tb-footer-shortcuts a, .tb-footer .tb-footer-menu a,
+.tb-footer .tb-footer-legal a, .tb-footer .tb-footer-contact p a {
+    color: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    width: fit-content;
+}
+.tb-footer .tb-footer-shortcuts a:hover, .tb-footer .tb-footer-menu a:hover,
+.tb-footer .tb-footer-legal a:hover, .tb-footer .tb-footer-contact p a:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.tb-footer .tb-payment {
+    margin-top: 30px;
+    border-top: 1px solid var(--footer-line);
+    padding-top: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.tb-footer .tb-payment > strong, .tb-footer .tb-footer-hours strong { color: inherit; font-size: 14px; }
+.tb-footer .tb-payment > strong { margin: 0; }
+.tb-footer .tb-payment > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.tb-footer .tb-payment .footer_pay_box {
+    margin: 0;
+    padding: 6px 9px;
+    background: white;
+    border: 0;
+    border-radius: 8px;
+}
+.tb-footer .tb-footer-bottom {
+    background: color-mix(in srgb, var(--tb-blue) 94%, var(--tb-blue-ink));
+    border-top: 1px solid var(--footer-line);
+}
+.tb-footer .tb-footer-bottom-inner { padding: 18px 0; }
+.tb-footer .tb-copyright {
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    border: 0;
+    font-size: 13px;
+}
+.tb-footer .tb-footer-social { min-width: 0; }
+.tb-footer .tb-footer-legal a { font-size: 13px; }
+@media (max-width: 1100px) {
+    .tb-modern2 .tb-footer .tb-footer-main { gap: 28px; }
+    .tb-footer .tb-footer-shortcuts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+    .tb-modern2 .tb-footer .tb-footer-main { grid-template-columns: minmax(0,1fr); padding: 28px 0; }
+    .tb-footer .tb-footer-contact { padding-bottom: 24px; border-bottom: 1px solid var(--footer-line); }
+    .tb-footer .tb-footer-shortcuts { gap: 24px 12px; }
+    .tb-footer .tb-footer-shortcuts strong { font-size: 15px; }
+    .tb-footer .tb-footer-shortcuts a { font-size: 13px; }
+    .tb-footer .tb-payment { gap: 12px; }
+    .tb-footer .tb-footer-bottom-inner { flex-direction: column; gap: 12px; padding: 20px 0 88px; }
+    .tb-footer .tb-footer-legal { justify-content: center; }
+}
+

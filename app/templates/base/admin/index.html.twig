@@ -1,0 +1,36 @@
+{% extends 'base/admin/layouts/vertical.html.twig' %}
+
+{% set title = 'Dashboard' %}
+
+{% block content %}
+
+<div class="row">
+  {% for controlGroup in webPage.data.controlGroups %}
+    <div class="col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">{{ controlGroup.caption|trans }}</h5>
+                <div class="card-action">
+                    <a href="#!" class="card-action-item" data-action="card-toggle"><i class="ti ti-chevron-up"></i></a>
+                </div>
+            </div>
+
+            <div class="card-body">
+                {% for item in controlGroup.items %}
+                  <a class="panel_a" href="{{ item.resolvedUrl }}">
+                    <div class="panel_a_img" style="background-color: {{ item.backgroundColor }};width:96px;height:96px;display:table-cell;vertical-align:middle;"><i class="fa-thin {{ item.fontawesomeClass }}" style="color:#FFF;font-size:45px"></i></div>
+                    <div class="panel_a_caption">{{ item.caption|trans }}</div>
+                  </a>
+                {% endfor %}
+            </div> <!-- end card-body-->
+        </div> <!-- end card-->
+    </div> <!-- end col-->
+  {% endfor %}
+ 
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <!-- Dashboard Page js -->
+  <!-- <script src="/templates/base/admin/js/pages/dashboard.js"></script>-->
+{% endblock %}

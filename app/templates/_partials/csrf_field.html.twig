@@ -1,0 +1,2 @@
+{# ui: скрытое поле CSRF для POST-форм Symfony-части. Вызывать через глобальную функцию csrf_field(). #}
+<input type="hidden" name="{{ fieldName }}" value="{{ csrf_token(tokenId) }}">

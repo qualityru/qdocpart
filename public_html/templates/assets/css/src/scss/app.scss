@@ -1,0 +1,13 @@
+@use "common/root";
+@use "common/templateVars";
+
+@use "plugins/fancyapps";
+
+@use "components/base/helpers";
+@use "components/base/menu";
+
+@use "components/partials/demo-settings";
+@use "components/partials/apiStorages";
+@use "components/partials/cookie";
+@use "components/partials/preloader";
+@use "components/partials/navbar";

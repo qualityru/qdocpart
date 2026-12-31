@@ -1,0 +1,17 @@
+parameters:
+    admin_banners.intask_server: '%env(DOCPART_INTASK_SERVER)%'
+
+    admin_banners.items:
+        - code: intask_messages
+          source_path: intask_messages.php
+          sort_order: 10
+          enabled: true
+          routes: [page_admin_root, admin_root_resourse]
+          show_after_install_days: 30
+
+        - code: intask_promo
+          source_path: intask_promo.php
+          sort_order: 20
+          enabled: true
+          routes: [page_admin_root, admin_root_resourse]
+          show_after_install_days: 0

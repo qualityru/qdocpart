@@ -1,0 +1,132 @@
+{% extends 'base/admin/layouts/vertical.html.twig' %}
+
+{% macro groupTree(nodes, actorGroupIds) %}
+  <ul class="list-unstyled system-access-group-tree mb-0">
+    {% for node in nodes %}
+      <li class="system-access-group-item">
+        <div class="form-check">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            id="system-access-group-{{ node.id }}"
+            value="{{ node.id }}"
+            data-system-access-group="1"
+            data-in-admin-subtree="{{ node.inAdminSubtree ? '1' : '0' }}"
+            disabled
+          >
+          <label class="form-check-label" for="system-access-group-{{ node.id }}">
+            {% if node.id in actorGroupIds %}
+              <i class="fa-solid fa-user system-access-group-actor-icon" aria-hidden="true" title="{{'Я в этой группе'|trans}}"></i>
+            {% else %}
+              <i class="fa-thin fa-user system-access-group-actor-icon" aria-hidden="true"></i>
+            {% endif %}
+            {{ node.name }}
+          </label>
+        </div>
+        {% if node.children is not empty %}
+          <div class="system-access-group-children">
+            {{ _self.groupTree(node.children, actorGroupIds) }}
+          </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% set title = 'Dashboard' %}
+
+{% block content %}
+
+{% for label, messages in app.flashes %}
+  {% for message in messages %}
+    <div class="alert alert-{{ label == 'success' ? 'success' : 'danger' }} text-bg-{{ label == 'success' ? 'success' : 'danger' }} alert-dismissible" role="alert">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+        <div>{{ message }}</div>
+    </div>
+  {% endfor %}
+{% endfor %}
+
+<form method="post" id="system-access-form" action="{{ path('page_admin_system_access_edit') }}">
+  {{ csrf_field() }}
+  <input type="hidden" name="access_by_route" id="system-access-payload" value="">
+
+<div class="row system-access-page g-3">
+  <div class="col-12 col-lg-8">
+    <div class="card h-100 d-flex flex-column">
+      <div class="card-header justify-content-between">
+          <h5 class="card-title"> {{'Системные разделы'|trans}} </h5>
+      </div>
+      <div class="card-body flex-grow-1">
+        <table id="example" class="table dt-responsive align-middle mb-0 dataTable dtr-inline">
+          <thead>
+            <tr>
+              <th>{{ 'Раздел'|trans }}</th>
+              <th>{{ 'Маршрут'|trans }}</th>
+              <th>{{ 'URL'|trans }}</th>
+              <th>{{ 'Категория'|trans }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for category in webPage.data.routeCategories %}
+              {% for route in category.routes %}
+                <tr
+                  data-route-name="{{ route.name }}"
+                  data-route-zone="{{ route.zone }}"
+                >
+                  <td>{{ route.labelKey|trans }}</td>
+                  <td><code>{{ route.name }}</code></td>
+                  <td>{{ route.path }}</td>
+                  <td>{{ category.label|trans }}</td>
+                </tr>
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="card-footer">
+          <button type="submit" class="btn btn-sm btn-primary">{{ 'Сохранить'|trans }}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-4">
+    <div class="card h-100 d-flex flex-column">
+      <div class="card-header justify-content-between">
+          <h5 class="card-title"> {{'Группы пользователей'|trans}} </h5>
+      </div>
+      <div class="card-body flex-grow-1">
+        {% if webPage.data.groups is empty %}
+          <p class="text-muted mb-0">{{ 'Группы пользователей не найдены'|trans }}</p>
+        {% else %}
+          {{ _self.groupTree(webPage.data.groups, webPage.data.actorGroupIds) }}
+        {% endif %}
+      </div>
+    </div>
+  </div>  
+
+
+</div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+  <!-- Datatables js -->
+  <script src="/templates/base/admin/plugins/datatables/dataTables.min.js"></script>
+  <script src="/templates/base/admin/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+  <script src="/templates/base/admin/plugins/datatables/dataTables.responsive.min.js"></script>
+  <script src="/templates/base/admin/plugins/datatables/responsive.bootstrap5.min.js"></script>
+  <script src="/templates/base/admin/plugins/datatables/dataTables.select.min.js"></script>
+  <script src="/templates/base/admin/plugins/datatables/select.bootstrap5.min.js"></script>
+
+  <script>
+    window.docpartSystemAccess = {
+      noRouteHint: {{ 'Выберите маршрут слева'|trans|json_encode|raw }},
+      accessByRoute: {{ webPage.data.accessByRoute|json_encode|raw }},
+      actorGroupIds: {{ webPage.data.actorGroupIds|json_encode|raw }},
+      selfLockRoutes: {{ webPage.data.selfLockRoutes|json_encode|raw }},
+      selfLockAlertMessage: {{ 'system_access.error.self_lock'|trans|json_encode|raw }}
+    };
+  </script>
+  <script src="/templates/base/admin/docpart/js/system-access.js"></script>
+{% endblock %}

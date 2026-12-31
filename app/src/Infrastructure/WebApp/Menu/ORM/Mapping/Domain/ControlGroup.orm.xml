@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\WebApp\Menu\Entity\ControlGroup" table="control_groups" repository-class="App\Infrastructure\WebApp\Menu\ORM\Repository\ControlGroupRepository">
+        
+        <indexes>
+            <index name="x__order" columns="order"/>
+        </indexes>
+
+
+        <id name="id" type="integer" column="id">
+            <generator strategy="AUTO" />
+            <options>
+                <option name="comment">ID табличной записи - ID группы задач</option>
+            </options>
+        </id>
+
+
+        <field name="caption" type="text" length="65535" nullable="true">
+            <options>
+                <option name="comment">Название задачи</option>
+            </options>
+        </field>
+
+        <field name="order" type="integer" nullable="true">
+            <options>
+                <option name="comment">Порядок</option>
+            </options>
+        </field>
+
+        <field name="fontawesomeClass" column="fontawesome_class" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Класс fontawesome</option>
+            </options>
+        </field>
+    </entity>
+</doctrine-mapping>

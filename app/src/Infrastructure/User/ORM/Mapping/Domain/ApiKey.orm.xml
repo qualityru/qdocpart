@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\User\Entity\ApiKey" table="api_keys" repository-class="App\Infrastructure\User\ORM\Repository\ApiKeyRepository">
+        <indexes>
+            <index name="IDX_api_keys_user_id" columns="user_id"/>
+            <index name="IDX_api_keys_key_prefix" columns="key_prefix"/>
+        </indexes>
+        <unique-constraints>
+            <unique-constraint name="UNIQ_api_keys_key_hash" columns="key_hash"/>
+        </unique-constraints>
+
+        <id name="id" column="id" type="integer">
+            <generator strategy="AUTO"/>
+        </id>
+
+        <field name="userId" column="user_id" type="integer">
+            <options>
+                <option name="comment">Владелец ключа (users.user_id)</option>
+            </options>
+        </field>
+
+        <field name="keyHash" column="key_hash" type="string" length="64">
+            <options>
+                <option name="comment">SHA-256 (hex) полного API-ключа</option>
+            </options>
+        </field>
+
+        <field name="keyPrefix" column="key_prefix" type="string" length="16">
+            <options>
+                <option name="comment">Префикс ключа для отображения в UI</option>
+            </options>
+        </field>
+
+        <field name="ip" column="ip" type="string" length="64" nullable="true">
+            <options>
+                <option name="comment">NULL — любой IP; иначе IP или CIDR</option>
+            </options>
+        </field>
+
+        <field name="active" column="active" type="boolean">
+            <options>
+                <option name="comment">Ключ активен</option>
+                <option name="default">1</option>
+            </options>
+        </field>
+
+        <field name="rateLimitPerMinute" column="rate_limit_per_minute" type="integer" nullable="true">
+            <options>
+                <option name="comment">NULL — default; 0 — без лимита; N — запросов/мин</option>
+            </options>
+        </field>
+
+        <field name="rateLimitPerHour" column="rate_limit_per_hour" type="integer" nullable="true">
+            <options>
+                <option name="comment">NULL — default; 0 — без лимита; N — запросов/час</option>
+            </options>
+        </field>
+
+        <field name="rateLimitPerDay" column="rate_limit_per_day" type="integer" nullable="true">
+            <options>
+                <option name="comment">NULL — default; 0 — без лимита; N — запросов/сутки</option>
+            </options>
+        </field>
+
+        <field name="rateLimitPerMonth" column="rate_limit_per_month" type="integer" nullable="true">
+            <options>
+                <option name="comment">NULL — default; 0 — без лимита; N — запросов/календарный месяц (timezone сайта)</option>
+            </options>
+        </field>
+
+        <field name="createdAt" column="created_at" type="integer">
+            <options>
+                <option name="comment">Unix timestamp (UTC) времени создания</option>
+            </options>
+        </field>
+    </entity>
+</doctrine-mapping>

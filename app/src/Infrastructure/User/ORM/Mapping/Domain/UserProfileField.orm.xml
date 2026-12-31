@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\User\Entity\UserProfileField" table="reg_fields" repository-class="App\Infrastructure\User\ORM\Repository\UserProfileFieldRepository">
+        <options>
+            <option name="comment">Поля регистрации пользователей (Пакет Пользователи)</option>
+        </options>
+
+        <indexes>
+            <index name="x__main_flag" columns="main_flag"/>
+            <index name="x__name" columns="name"/>
+            <index name="x__to_filter" columns="to_filter"/>
+            <index name="x__to_users_table" columns="to_users_table"/>
+        </indexes>
+
+        <id name="id" column="record_id" type="integer">
+            <generator strategy="AUTO"/>
+            <options>
+                <option name="comment">ID поля - ID табличной записи</option>
+            </options>
+        </id>
+
+        <field name="mainFlag" column="main_flag" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - поле является основным</option>
+            </options>
+        </field>
+        <field name="name" column="name" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Тех.имя поля</option>
+            </options>
+        </field>
+        <field name="caption" column="caption" type="legacy_text" nullable="true">
+            <options>
+                <option name="comment">Название поля (на русском или других языках)</option>
+            </options>
+        </field>
+        <field name="showFor" column="show_for" type="json_array_text" nullable="true">
+            <options>
+                <option name="comment">Условие показа (в каких Регистрационных Вариантах показывать)</option>
+            </options>
+        </field>
+        <field name="requiredFor" column="required_for" type="json_array_text" nullable="true">
+            <options>
+                <option name="comment">Условие обязательности заполнения (в каких Регистрационных Вариантах требовать заполнять)</option>
+            </options>
+        </field>
+        <field name="maxlen" column="maxlen" type="integer" nullable="true">
+            <options>
+                <option name="comment">Максимальная длина (если равно 0 - длина не ограничена)</option>
+            </options>
+        </field>
+        <field name="regexp" column="regexp" type="legacy_text" nullable="true">
+            <options>
+                <option name="comment">Регулярное выражение, которому должно соответствовать значение</option>
+            </options>
+        </field>
+        <field name="widgetType" column="widget_type" type="legacy_text" nullable="true">
+            <options>
+                <option name="comment">Тип виджета: текстовый, выпадающий список, простой спикок, радиокнопки, чекбоксы и т.д. (type: "text" / "select" /... - пока реализуем только текстовые поля)</option>
+            </options>
+        </field>
+        <field name="widgetOptions" column="widget_options" type="json_array_text" nullable="true">
+            <options>
+                <option name="comment">Варианты выбора (только для тех полей, которые предполагают выбор из предложенных значений)</option>
+            </options>
+        </field>
+        <field name="example" column="example" type="legacy_text" nullable="true">
+            <options>
+                <option name="comment">Пример для заполнения</option>
+            </options>
+        </field>
+        <field name="order" column="`order`" type="integer" nullable="true">
+            <options>
+                <option name="comment">Порядок следования</option>
+            </options>
+        </field>
+        <field name="toFilter" column="to_filter" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - использовать для фильтра в менеджере пользователей</option>
+            </options>
+        </field>
+        <field name="toUsersTable" column="to_users_table" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - является колонкой в менеджере пользователей</option>
+            </options>
+        </field>
+    </entity>
+</doctrine-mapping>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Domain\Notification\Entity\NotificationSetting" table="notifications_settings" repository-class="App\Infrastructure\Notification\ORM\Repository\NotificationSettingRepository">
+        <unique-constraints>
+            <unique-constraint name="x_name" columns="name"/>
+        </unique-constraints>
+
+        <id name="id" column="id" type="integer">
+            <generator strategy="AUTO"/>
+            <options>
+                <option name="comment">Индекс</option>
+            </options>
+        </id>
+
+        <field name="name" column="name" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Символьное обозначение</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="caption" column="caption" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Название, понятное человеку</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="description" column="description" type="legacy_text" nullable="true">
+            <options>
+                <option name="comment">Текстовое описание события</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="event" column="event" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Название события, при котором используется данное уведомление</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="emailSubject" column="email_subject" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Заголовок для E-mail-уведомления</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="emailBody" column="email_body" type="legacy_text" nullable="true">
+            <options>
+                <option name="comment">Текст E-mail-уведомления</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="smsBody" column="sms_body" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Текст SMS-уведомления</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="emailOn" column="email_on" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - Отправлять по email</option>
+            </options>
+        </field>
+
+        <field name="smsOn" column="sms_on" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - Отправлять по sms</option>
+            </options>
+        </field>
+
+        <field name="variableDefinitions" column="vars" type="json_array_text" nullable="true">
+            <options>
+                <option name="comment">JSON-описание переменных, подставляемых в шаблоны уведомлений</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="sendForNotConfirmed" column="send_for_not_confirmed" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - Отправлять на неподтвержденные контакты</option>
+            </options>
+        </field>
+
+        <field name="foreseenEmail" column="foreseen_email" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - допускается включение отправки по E-mail пользователем</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <field name="foreseenSms" column="foreseen_sms" type="boolean" nullable="true">
+            <options>
+                <option name="comment">Флаг - Допускается включение отправки по телефону пользователем</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+
+        <field name="defaultEmailSubject" column="default_email_subject" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Заголовок письма по-умолчанию</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="defaultEmailBody" column="default_email_body" type="legacy_text" nullable="true">
+            <options>
+                <option name="comment">Текст письма по-умолчанию</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="defaultSmsBody" column="default_sms_body" type="string" length="255" nullable="true">
+            <options>
+                <option name="comment">Текст SMS по-умолчанию</option>
+                <option name="charset">utf8mb3</option>
+                <option name="collation">utf8mb3_general_ci</option>
+            </options>
+        </field>
+
+        <field name="additionalContactsList" column="additional_contacts_list" type="legacy_text">
+            <options>
+                <option name="comment">Дополнительные адреса и телефоны, на которые нужно отправить уведомление</option>
+            </options>
+        </field>
+
+        <field name="isReplaceAdditionalContacts" column="is_replace_additional_contacts" type="boolean">
+            <options>
+                <option name="comment">Флаг - заменить стандартный список получателей (уведомление будет отправлено только на адреса и телефоны из дополнительного списка)</option>
+                <option name="default">0</option>
+            </options>
+        </field>
+    </entity>
+</doctrine-mapping>

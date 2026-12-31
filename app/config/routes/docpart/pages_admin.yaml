@@ -1,0 +1,88 @@
+# Docpart: маршруты страниц админки (system routes, login и т.д.)
+
+# Панель управления (корень)
+page_admin_root:
+    path:       /%docpart_admin_dir%
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ControlPanelController::controlPanelMainPage
+    trailing_slash_on_root: false
+    methods:    GET|HEAD|POST
+    defaults:
+        _system: true
+        _system_access_self_lock: true
+        _deny_behavior: 403
+        _category: general_system
+        _h1: "Панель управления"
+        _title: "Панель управления"
+        _meta_description: "Панель управления"
+        _meta_keywords: "Панель управления"
+        _meta_author: "Docpart"
+        _lookup: App\Infrastructure\WebApp\Page\Lookup\SystemStaticPathWebPageLookup
+        _builder: App\Application\WebApp\Page\Builder\AdminMainWebPageBuilder
+# Панель управления [статические маршруты]
+# Панель управления - Страница редактирования доступа к системным маршрутам
+page_admin_system_access_edit:
+    path:       /%docpart_admin_dir%/system_access
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ControlPanelController::systemAccess
+    trailing_slash_on_root: false
+    methods:    GET|HEAD|POST
+    defaults:
+        _system: true
+        _system_access_self_lock: true
+        _deny_behavior: 403
+        _category: general_system
+        _h1: "Системные разделы"
+        _title: "Системные разделы"
+        _meta_description: "Настройка доступа к системным разделам"
+        _meta_keywords: ""
+        _meta_author: ""
+        _lookup: App\Infrastructure\WebApp\Page\Lookup\SystemStaticPathWebPageLookup
+        _builder: App\Application\WebApp\Page\Builder\SystemAccessWebPageBuilder
+# Форма входа
+page_admin_login:
+    path:       /%docpart_admin_dir%/login
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ControlPanelController::login
+    trailing_slash_on_root: false
+    methods:    GET|POST
+    defaults:
+        _auth_guest_only: true
+        _auth_guest_redirect: page_admin_root
+# Запрос восстановления пароля (guest auth)
+page_admin_forgot_password:
+    path:       /%docpart_admin_dir%/forgot-password
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ControlPanelController::forgotPassword
+    trailing_slash_on_root: false
+    methods:    GET|POST
+    defaults:
+        _auth_guest_only: true
+        _auth_guest_redirect: page_admin_root
+# Установка нового пароля после сброса (guest auth)
+page_admin_reset_password:
+    path:       /%docpart_admin_dir%/forgot-password/reset
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ControlPanelController::resetPassword
+    trailing_slash_on_root: false
+    methods:    GET|POST
+    defaults:
+        _auth_guest_only: true
+        _auth_guest_redirect: page_admin_root
+# Двухфакторная аутентификация (ROLE_2FA_PENDING; без _auth_guest_only)
+page_admin_two_factor:
+    path:       /%docpart_admin_dir%/two-factor
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ControlPanelController::twoFactor
+    trailing_slash_on_root: false
+    methods:    GET|POST
+# Повторная отправка кода 2FA
+page_admin_two_factor_resend:
+    path:       /%docpart_admin_dir%/two-factor/resend
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\ControlPanelController::twoFactorResend
+    trailing_slash_on_root: false
+    methods:    POST
+# Неизвестный путь админки → 404 HTML (после всех конкретных маршрутов в этом файле).
+# ajax/ и assets/ исключены: их маршруты и статика регистрируются отдельно (ajax_admin, legacy). Отлавливает переход в раздел админки и выдает 404. Без этого маршрута - был был отлов уже в страничном разделе клиентской части, что для админки нелогично
+page_admin_not_found:
+    path:       /%docpart_admin_dir%/{req}
+    controller: App\Infrastructure\WebApp\Page\Http\Controller\AdminNotFoundPageController::notFound
+    requirements:
+        req: '^(?!ajax/)(?!assets/).+'
+    trailing_slash_on_root: false
+    methods:    GET|HEAD|POST
+# ВНИМАНИЕ! НИЖЕ ЭТОЙ СТРОКИ, ТОЧНЕЕ, НИЖЕ МАРШРУТА page_admin_not_found в этом файле ничего быть не должно. ДОБАВЛЯТЬ НОВЫЕ МАРШРУТЫ админки ТОЛЬКО ВЫШЕ page_admin_not_found

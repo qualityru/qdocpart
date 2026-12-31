@@ -1,0 +1,4 @@
+# Turbo: допускает проверку CSRF-токена в заголовке (совместимо с session-based CSRF)
+framework:
+    csrf_protection:
+        check_header: true

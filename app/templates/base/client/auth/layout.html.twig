@@ -1,0 +1,55 @@
+{# Layout гостевых auth-страниц клиентской зоны. #}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|default('ru') }}">
+<head>
+    <meta charset="utf-8">
+    {{ include('_partials/csrf_meta.html.twig') }}
+    <title>{% block auth_title %}{{ 'client.auth.heading'|trans }}{% endblock %} — Docpart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 0; background: #f3f4f6; color: #111827; }
+        .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+        .auth-card { width: 100%; max-width: 28rem; background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; padding: 1.5rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+        .auth-brand { text-align: center; margin-bottom: 1rem; }
+        .auth-brand a { color: inherit; font-weight: 700; text-decoration: none; }
+        .auth-muted { color: #6b7280; font-size: .875rem; }
+        .form-label { display: block; margin-bottom: .25rem; font-weight: 600; font-size: .875rem; }
+        .form-control { width: 100%; box-sizing: border-box; padding: .5rem .75rem; border: 1px solid #d1d5db; border-radius: .375rem; }
+        .mb-3 { margin-bottom: 1rem; }
+        .btn { display: inline-block; width: 100%; box-sizing: border-box; padding: .625rem 1rem; border-radius: .375rem; border: 1px solid transparent; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-light { background: #f9fafb; color: #111827; border-color: #e5e7eb; margin-top: .5rem; }
+        .btn[disabled], fieldset[disabled] { opacity: .55; pointer-events: none; }
+        .alert { padding: .75rem 1rem; border-radius: .375rem; margin-bottom: 1rem; font-size: .875rem; }
+        .alert-success { background: #ecfdf5; color: #065f46; }
+        .alert-danger { background: #fef2f2; color: #991b1b; }
+        .alert-warning { background: #fffbeb; color: #92400e; }
+        .text-danger { color: #dc2626; }
+        .d-grid { display: grid; gap: .5rem; }
+    </style>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <a href="{{ path('page_client_root') }}">Docpart</a>
+        <h1 style="font-size:1.25rem;margin:.75rem 0 .25rem;">{% block auth_heading %}{{ 'client.auth.heading'|trans }}{% endblock %}</h1>
+        {% block auth_lead %}
+          <p class="auth-muted">{{ 'client.auth.lead.default'|trans }}</p>
+        {% endblock %}
+      </div>
+
+      {% block auth_alerts %}
+        {% include 'base/client/auth/_foundation_notice.html.twig' %}
+        {% include 'base/client/auth/_flash.html.twig' %}
+      {% endblock %}
+
+      {% block auth_body %}{% endblock %}
+    </div>
+  </div>
+
+  {% block auth_scripts %}{% endblock %}
+  <script src="/templates/base/admin/docpart/js/docpart-csrf.js"></script>
+</body>
+</html>

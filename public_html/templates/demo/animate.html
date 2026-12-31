@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Animate.css — демо всех анимаций</title>
+	
+	<link rel="stylesheet" href="/templates/assets/css/buttons.css">
+	<link rel="stylesheet" href="/templates/assets/css/animate.min.css">
+	<link rel="stylesheet" href="/templates/assets/css/common.css">
+
+	<style>
+		body {
+			font-family: "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+			background: #fafafa;
+			color: #333;
+			margin: 0;
+			padding: 32px;
+		}
+
+		.page-title {
+			font-weight: 300;
+			font-size: 32px;
+			margin: 0 0 8px;
+		}
+
+		.page-subtitle {
+			font-weight: 300;
+			color: #888;
+			margin: 0 0 40px;
+			font-size: 14px;
+		}
+
+		.section {
+			background: #fff;
+			border: 1px solid #eaeaea;
+			border-radius: 6px;
+			padding: 24px 28px 28px;
+			margin-bottom: 24px;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+		}
+
+		/* ====== Animate.css demo grid ====== */
+		.anim-toolbar {
+			display: flex;
+			gap: 12px;
+			align-items: center;
+			margin-bottom: 20px;
+			flex-wrap: wrap;
+		}
+
+		.anim-category {
+			font-weight: 400;
+			font-size: 14px;
+			color: #555;
+			text-transform: uppercase;
+			letter-spacing: 0.6px;
+			margin: 20px 0 10px;
+			border-bottom: 1px dashed #ddd;
+			padding-bottom: 6px;
+		}
+
+		.anim-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+			gap: 10px;
+		}
+
+		.anim-btn {
+			/* переопределяем базовую высоту .button, чтобы визуально уместить длинные имена */
+			padding: 0 12px !important;
+			font-size: 13px !important;
+			height: 44px !important;
+			line-height: 44px !important;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+
+		/* Когда анимация вышла — возвращаем видимость, чтобы можно было повторно играть */
+		.anim-btn {
+			opacity: 1;
+		}
+
+		/* switch */
+		.switch {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 13px;
+			color: #555;
+			cursor: pointer;
+			user-select: none;
+		}
+
+		.switch input {
+			width: 16px;
+			height: 16px;
+			cursor: pointer;
+		}
+	</style>
+</head>
+<body>
+
+	<h1 class="page-title">Animate.css — демонстрация всех анимаций</h1>
+
+	<section class="section">
+		<div class="anim-toolbar">
+			<button class="button button-primary button-rounded" id="anim-play-all">▶ Play all</button>
+			<button class="button button-inverse button-rounded" id="anim-stop">■ Stop</button>
+			<label class="switch">
+				<input type="checkbox" id="anim-infinite"> infinite (бесконечное повторение)
+			</label>
+		</div>
+
+		<h3 class="anim-category">Attention seekers</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-primary anim-btn" data-anim="bounce">bounce</button>
+			<button class="button button-primary anim-btn" data-anim="flash">flash</button>
+			<button class="button button-primary anim-btn" data-anim="pulse">pulse</button>
+			<button class="button button-primary anim-btn" data-anim="rubberBand">rubberBand</button>
+			<button class="button button-primary anim-btn" data-anim="shake">shake</button>
+			<button class="button button-primary anim-btn" data-anim="swing">swing</button>
+			<button class="button button-primary anim-btn" data-anim="tada">tada</button>
+			<button class="button button-primary anim-btn" data-anim="wobble">wobble</button>
+			<button class="button button-primary anim-btn" data-anim="jello">jello</button>
+		</div>
+
+		<h3 class="anim-category">Bouncing entrances</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-action anim-btn" data-anim="bounceIn">bounceIn</button>
+			<button class="button button-action anim-btn" data-anim="bounceInDown">bounceInDown</button>
+			<button class="button button-action anim-btn" data-anim="bounceInLeft">bounceInLeft</button>
+			<button class="button button-action anim-btn" data-anim="bounceInRight">bounceInRight</button>
+			<button class="button button-action anim-btn" data-anim="bounceInUp">bounceInUp</button>
+		</div>
+
+		<h3 class="anim-category">Bouncing exits</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-caution anim-btn" data-anim="bounceOut">bounceOut</button>
+			<button class="button button-caution anim-btn" data-anim="bounceOutDown">bounceOutDown</button>
+			<button class="button button-caution anim-btn" data-anim="bounceOutLeft">bounceOutLeft</button>
+			<button class="button button-caution anim-btn" data-anim="bounceOutRight">bounceOutRight</button>
+			<button class="button button-caution anim-btn" data-anim="bounceOutUp">bounceOutUp</button>
+		</div>
+
+		<h3 class="anim-category">Fading entrances</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-action anim-btn" data-anim="fadeIn">fadeIn</button>
+			<button class="button button-action anim-btn" data-anim="fadeInDown">fadeInDown</button>
+			<button class="button button-action anim-btn" data-anim="fadeInDownBig">fadeInDownBig</button>
+			<button class="button button-action anim-btn" data-anim="fadeInLeft">fadeInLeft</button>
+			<button class="button button-action anim-btn" data-anim="fadeInLeftBig">fadeInLeftBig</button>
+			<button class="button button-action anim-btn" data-anim="fadeInRight">fadeInRight</button>
+			<button class="button button-action anim-btn" data-anim="fadeInRightBig">fadeInRightBig</button>
+			<button class="button button-action anim-btn" data-anim="fadeInUp">fadeInUp</button>
+			<button class="button button-action anim-btn" data-anim="fadeInUpBig">fadeInUpBig</button>
+		</div>
+
+		<h3 class="anim-category">Fading exits</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-caution anim-btn" data-anim="fadeOut">fadeOut</button>
+			<button class="button button-caution anim-btn" data-anim="fadeOutDown">fadeOutDown</button>
+			<button class="button button-caution anim-btn" data-anim="fadeOutDownBig">fadeOutDownBig</button>
+			<button class="button button-caution anim-btn" data-anim="fadeOutLeft">fadeOutLeft</button>
+			<button class="button button-caution anim-btn" data-anim="fadeOutLeftBig">fadeOutLeftBig</button>
+			<button class="button button-caution anim-btn" data-anim="fadeOutRight">fadeOutRight</button>
+			<button class="button button-caution anim-btn" data-anim="fadeOutRightBig">fadeOutRightBig</button>
+			<button class="button button-caution anim-btn" data-anim="fadeOutUp">fadeOutUp</button>
+			<button class="button button-caution anim-btn" data-anim="fadeOutUpBig">fadeOutUpBig</button>
+		</div>
+
+		<h3 class="anim-category">Flippers</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-royal anim-btn" data-anim="flip">flip</button>
+			<button class="button button-royal anim-btn" data-anim="flipInX">flipInX</button>
+			<button class="button button-royal anim-btn" data-anim="flipInY">flipInY</button>
+			<button class="button button-royal anim-btn" data-anim="flipOutX">flipOutX</button>
+			<button class="button button-royal anim-btn" data-anim="flipOutY">flipOutY</button>
+		</div>
+
+		<h3 class="anim-category">Light speed</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-highlight anim-btn" data-anim="lightSpeedIn">lightSpeedIn</button>
+			<button class="button button-highlight anim-btn" data-anim="lightSpeedOut">lightSpeedOut</button>
+		</div>
+
+		<h3 class="anim-category">Rotating entrances</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-action anim-btn" data-anim="rotateIn">rotateIn</button>
+			<button class="button button-action anim-btn" data-anim="rotateInDownLeft">rotateInDownLeft</button>
+			<button class="button button-action anim-btn" data-anim="rotateInDownRight">rotateInDownRight</button>
+			<button class="button button-action anim-btn" data-anim="rotateInUpLeft">rotateInUpLeft</button>
+			<button class="button button-action anim-btn" data-anim="rotateInUpRight">rotateInUpRight</button>
+		</div>
+
+		<h3 class="anim-category">Rotating exits</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-caution anim-btn" data-anim="rotateOut">rotateOut</button>
+			<button class="button button-caution anim-btn" data-anim="rotateOutDownLeft">rotateOutDownLeft</button>
+			<button class="button button-caution anim-btn" data-anim="rotateOutDownRight">rotateOutDownRight</button>
+			<button class="button button-caution anim-btn" data-anim="rotateOutUpLeft">rotateOutUpLeft</button>
+			<button class="button button-caution anim-btn" data-anim="rotateOutUpRight">rotateOutUpRight</button>
+		</div>
+
+		<h3 class="anim-category">Specials</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-inverse anim-btn" data-anim="hinge">hinge</button>
+			<button class="button button-inverse anim-btn" data-anim="rollIn">rollIn</button>
+			<button class="button button-inverse anim-btn" data-anim="rollOut">rollOut</button>
+		</div>
+
+		<h3 class="anim-category">Zoom entrances</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-action anim-btn" data-anim="zoomIn">zoomIn</button>
+			<button class="button button-action anim-btn" data-anim="zoomInDown">zoomInDown</button>
+			<button class="button button-action anim-btn" data-anim="zoomInLeft">zoomInLeft</button>
+			<button class="button button-action anim-btn" data-anim="zoomInRight">zoomInRight</button>
+			<button class="button button-action anim-btn" data-anim="zoomInUp">zoomInUp</button>
+		</div>
+
+		<h3 class="anim-category">Zoom exits</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-caution anim-btn" data-anim="zoomOut">zoomOut</button>
+			<button class="button button-caution anim-btn" data-anim="zoomOutDown">zoomOutDown</button>
+			<button class="button button-caution anim-btn" data-anim="zoomOutLeft">zoomOutLeft</button>
+			<button class="button button-caution anim-btn" data-anim="zoomOutRight">zoomOutRight</button>
+			<button class="button button-caution anim-btn" data-anim="zoomOutUp">zoomOutUp</button>
+		</div>
+
+		<h3 class="anim-category">Sliding entrances</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-royal anim-btn" data-anim="slideInDown">slideInDown</button>
+			<button class="button button-royal anim-btn" data-anim="slideInLeft">slideInLeft</button>
+			<button class="button button-royal anim-btn" data-anim="slideInRight">slideInRight</button>
+			<button class="button button-royal anim-btn" data-anim="slideInUp">slideInUp</button>
+		</div>
+
+		<h3 class="anim-category">Sliding exits</h3>
+		<div class="anim-grid" data-anim-group>
+			<button class="button button-highlight anim-btn" data-anim="slideOutDown">slideOutDown</button>
+			<button class="button button-highlight anim-btn" data-anim="slideOutLeft">slideOutLeft</button>
+			<button class="button button-highlight anim-btn" data-anim="slideOutRight">slideOutRight</button>
+			<button class="button button-highlight anim-btn" data-anim="slideOutUp">slideOutUp</button>
+		</div>
+	</section>
+
+	<script>
+		(function () {
+			var infiniteEl = document.getElementById('anim-infinite');
+			var playAllEl = document.getElementById('anim-play-all');
+			var stopEl = document.getElementById('anim-stop');
+			var buttons = document.querySelectorAll('.anim-btn');
+
+			function clearAnim(btn) {
+				btn.classList.remove('animated', 'infinite');
+				if (btn.dataset.currentAnim) {
+					btn.classList.remove(btn.dataset.currentAnim);
+					delete btn.dataset.currentAnim;
+				}
+				// Сброс остаточных стилей fill-mode:both (анимации out оставляют opacity:0)
+				btn.style.animationName = 'none';
+				// Форсируем reflow, чтобы анимация могла запуститься заново
+				void btn.offsetWidth;
+				btn.style.animationName = '';
+			}
+
+			function playAnim(btn) {
+				var name = btn.dataset.anim;
+				if (!name) return;
+				clearAnim(btn);
+				btn.dataset.currentAnim = name;
+				btn.classList.add('animated', name);
+				if (infiniteEl.checked) {
+					btn.classList.add('infinite');
+				}
+			}
+
+			buttons.forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					playAnim(btn);
+				});
+
+				// По окончании анимации — убираем классы, чтобы кнопка снова была видимой
+				btn.addEventListener('animationend', function () {
+					if (!btn.classList.contains('infinite')) {
+						clearAnim(btn);
+					}
+				});
+			});
+
+			playAllEl.addEventListener('click', function () {
+				buttons.forEach(function (btn, i) {
+					setTimeout(function () { playAnim(btn); }, i * 60);
+				});
+			});
+
+			stopEl.addEventListener('click', function () {
+				buttons.forEach(clearAnim);
+			});
+		})();
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% set currentRoute = app.request.attributes.get('_route') %}
+{% set matchedBanners = admin_banners_items|filter(item => item.enabled and ('*' in item.routes or currentRoute in item.routes)) %}
+{% if matchedBanners is not empty %}
+<div id="admin-banners-root" class="admin-banners-root"></div>
+<script>
+  window.docpartAdminBanners = {
+    endpoint: {{ path('ajax_admin_banners_snapshot')|json_encode|raw }},
+    route: {{ currentRoute|json_encode|raw }},
+    dismissLabel: {{ 'admin_banner.dismiss'|trans|json_encode|raw }}
+  };
+</script>
+<script src="/templates/base/admin/docpart/js/admin-banners.js?v=2"></script>
+{% endif %}

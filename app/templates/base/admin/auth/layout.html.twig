@@ -1,0 +1,44 @@
+{# Layout гостевых auth-страниц админки: вход, сброс пароля, 2FA. #}
+{% extends 'base/admin/layouts/base.html.twig' %}
+
+{% block content %}
+  <div class="color-line"></div>
+
+  <div class="auth-box overflow-hidden align-items-center d-flex">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xxl-4 col-md-6 col-sm-8">
+          <div class="card">
+            <div class="card-body">
+
+              {% block auth_alerts %}
+                {% include 'base/admin/auth/_flash.html.twig' %}
+              {% endblock %}
+
+              <div class="auth-brand text-center mb-4">
+                <a href="{{ path('page_admin_login') }}" class="docpart-logo-wordmark">
+                  <span class="docpart-logo__doc">DOC</span><span class="docpart-logo__part">PART</span>
+                </a>
+                <h4 class="fw-bold mt-3">{% block auth_heading %}{{ 'admin.auth.heading'|trans }}{% endblock %}</h4>
+                {% block auth_lead %}
+                  <p class="text-muted w-lg-75 mx-auto">{{ 'admin.auth.lead.default'|trans }}</p>
+                {% endblock %}
+              </div>
+
+              {% block auth_body %}{% endblock %}
+
+            </div>
+
+            <p class="text-center text-muted mt-4 mb-0">
+              <span class="fw-semibold">Docpart</span> — {{ 'admin.auth.footer.tagline'|trans }}</br>
+              Copyright © 2012 -
+              <script>document.write(new Date().getFullYear())</script>, {{ 'admin.auth.footer.company'|trans }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% block auth_scripts %}{% endblock %}
+{% endblock %}
